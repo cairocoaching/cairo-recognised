@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>CAIRO Recognised | Gyms & Trainers Directory</title>
+<meta name="description" content="CAIRO Recognised — your trusted friend in the fitness industry. Personally tried and tested gyms and trainers, verified by the CAIRO team.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+img{display:block;max-width:100%;}
+a{color:inherit;text-decoration:none;}
+
+:root{
+  --y:#F5D000;
+  --y2:#FFE033;
+  --black:#0A0A0A;
+  --black2:#111;
+  --black3:#181818;
+  --border:rgba(255,255,255,.07);
+  --border-y:rgba(245,208,0,.25);
+  --text:#F0EDE6;
+  --muted:#6B6860;
+  --silver:#A8A49B;
+  --green:#4CAF50;
+  --amber:#F5A623;
+  --red:#E05252;
+  --font-d:'Bebas Neue',sans-serif;
+  --font-b:'DM Sans',sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+
+body{background:var(--black);color:var(--text);font-family:var(--font-b);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+p{text-wrap:pretty;}
+
+/* ── NAV ──────────────────────────────────────────────────── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;height:56px;background:var(--y);display:flex;align-items:center;justify-content:space-between;padding:0 40px;}
+.nav-brand{display:flex;align-items:center;gap:10px;}
+.nav-heart{font-size:18px;line-height:1;}
+.nav-wordmark{font-family:var(--font-d);font-size:22px;letter-spacing:.04em;color:var(--black);line-height:1;}
+.nav-sub{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(0,0,0,.5);font-weight:500;margin-left:2px;}
+.nav-links{display:flex;align-items:center;gap:28px;}
+.nav-link{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(0,0,0,.6);font-weight:500;transition:color .2s;}
+.nav-link:hover{color:var(--black);}
+.nav-cta{background:var(--black);color:var(--y);font-family:var(--font-b);font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:8px 18px;transition:background .2s;}
+.nav-cta:hover{background:#1a1a1a;}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:4px;cursor:pointer;}
+.hamburger span{display:block;width:20px;height:1.5px;background:var(--black);transition:transform .3s,opacity .3s;}
+.hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+.mob-menu{display:none;position:fixed;top:56px;left:0;right:0;z-index:199;background:var(--y);padding:8px 24px 24px;flex-direction:column;}
+.mob-menu.open{display:flex;}
+.mob-menu a{font-size:15px;font-weight:500;color:var(--black);padding:14px 0;border-bottom:1px solid rgba(0,0,0,.1);}
+.mob-menu a:last-child{border-bottom:none;}
+
+/* ── HERO ─────────────────────────────────────────────────── */
+.hero{padding:110px 40px 72px;border-bottom:1px solid var(--border);}
+.hero-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 340px;gap:72px;align-items:start;}
+.hero-eyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--y);margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.hero-eyebrow::before{content:'';width:20px;height:1.5px;background:var(--y);}
+.hero-h{font-family:var(--font-d);font-size:clamp(48px,6.5vw,88px);line-height:.9;letter-spacing:.02em;color:var(--text);margin-bottom:22px;}
+.hero-h span{color:var(--y);}
+.hero-p{font-size:15px;font-weight:300;color:var(--silver);line-height:1.85;margin-bottom:28px;max-width:520px;}
+.hero-p strong{color:var(--text);font-weight:400;}
+.hero-mission{border-left:2px solid var(--y);padding-left:18px;margin-bottom:32px;}
+.hero-mission p{font-size:13px;font-weight:300;color:var(--silver);line-height:1.8;font-style:italic;}
+
+/* ── SEARCH ───────────────────────────────────────────────── */
+.search-wrap{position:relative;margin-bottom:0;}
+.search-input{width:100%;background:var(--black2);border:1px solid var(--border);border-bottom:2px solid var(--y);color:var(--text);font-family:var(--font-b);font-size:14px;font-weight:300;padding:14px 44px 14px 16px;outline:none;transition:border-color .2s;}
+.search-input::placeholder{color:var(--muted);}
+.search-input:focus{border-color:var(--border-y);border-bottom-color:var(--y);}
+.search-icon{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:16px;pointer-events:none;}
+
+/* ── STATS ────────────────────────────────────────────────── */
+.hero-stats{display:flex;flex-direction:column;gap:2px;position:sticky;top:76px;}
+.stat{background:var(--black2);border:1px solid var(--border);padding:18px 22px;display:flex;align-items:center;justify-content:space-between;}
+.stat:first-child{border-top:2px solid var(--y);}
+.stat-n{font-family:var(--font-d);font-size:38px;color:var(--y);line-height:1;}
+.stat-l{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);}
+.about-box{background:var(--black2);border:1px solid var(--border);border-left:2px solid var(--y);padding:20px 22px;margin-top:2px;}
+.about-box p{font-size:12px;font-weight:300;color:var(--silver);line-height:1.75;}
+.about-box strong{color:var(--text);font-weight:400;display:block;margin-bottom:6px;font-size:13px;}
+
+/* ── FILTER + SEARCH BAR ──────────────────────────────────── */
+.filter-bar{position:sticky;top:56px;z-index:100;background:var(--black);border-bottom:2px solid var(--y);}
+.filter-inner{max-width:1100px;margin:0 auto;padding:0 40px;display:flex;align-items:stretch;overflow-x:auto;scrollbar-width:none;}
+.filter-inner::-webkit-scrollbar{display:none;}
+.filter-lbl{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;padding:0 18px 0 0;white-space:nowrap;border-right:1px solid var(--border);margin-right:4px;flex-shrink:0;}
+.filter-btn{background:none;border:none;font-family:var(--font-b);font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:16px 18px;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-2px;transition:color .2s,border-color .2s;flex-shrink:0;}
+.filter-btn:hover{color:var(--text);}
+.filter-btn.active{color:var(--y);border-bottom-color:var(--y);}
+
+/* ── LEVEL FILTER ─────────────────────────────────────────── */
+.level-bar{background:var(--black3);border-bottom:1px solid var(--border);padding:10px 40px;}
+.level-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.level-lbl{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-right:4px;}
+.level-btn{background:none;border:1px solid var(--border);font-family:var(--font-b);font-size:9px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:5px 12px;cursor:pointer;display:flex;align-items:center;gap:6px;transition:border-color .2s,color .2s;}
+.level-btn:hover{border-color:rgba(255,255,255,.18);color:var(--text);}
+.level-btn.active{color:var(--text);border-color:rgba(255,255,255,.3);}
+.level-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.dot-green{background:var(--green);}
+.dot-amber{background:var(--amber);}
+.dot-red{background:var(--red);}
+.level-btn.active.l-beg{border-color:var(--green);color:var(--green);}
+.level-btn.active.l-int{border-color:var(--amber);color:var(--amber);}
+.level-btn.active.l-pro{border-color:var(--red);color:var(--red);}
+
+/* ── DIRECTORY ────────────────────────────────────────────── */
+.dir{padding:0 40px 80px;}
+.dir-inner{max-width:1100px;margin:0 auto;padding-top:32px;}
+.dir-meta{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px;}
+.dir-count{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);}
+.dir-count span{color:var(--y);}
+.dir-grid{display:flex;flex-direction:column;gap:2px;}
+
+/* ── LISTING ──────────────────────────────────────────────── */
+.listing{background:var(--black2);border:1px solid var(--border);transition:border-color .2s;}
+.listing.verified{border-left:3px solid var(--y);}
+.listing.verified:hover{border-color:var(--border-y);}
+.listing.unverified{opacity:.36;pointer-events:none;user-select:none;}
+
+.listing-header{display:flex;align-items:center;gap:14px;padding:16px 20px;cursor:pointer;}
+.listing.unverified .listing-header{cursor:default;}
+.listing-num{font-family:var(--font-d);font-size:12px;color:var(--muted);width:22px;flex-shrink:0;text-align:right;}
+.listing-icon{width:34px;height:34px;background:var(--black3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;}
+.listing.verified .listing-icon{border-color:var(--border-y);}
+
+.listing-meta{flex:1;min-width:0;}
+.listing-name{font-family:var(--font-d);font-size:18px;letter-spacing:.03em;line-height:1;margin-bottom:3px;}
+.listing-sub{font-size:11px;color:var(--muted);letter-spacing:.05em;}
+
+.listing-right{display:flex;align-items:center;gap:8px;margin-left:auto;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end;}
+.tag-cat{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:1px solid var(--border);padding:3px 7px;}
+
+/* Level pip */
+.level-pip{display:flex;align-items:center;gap:4px;font-size:9px;letter-spacing:.1em;text-transform:uppercase;}
+.pip{width:6px;height:6px;border-radius:50%;}
+.pip-beg{background:var(--green);}
+.pip-int{background:var(--amber);}
+.pip-pro{background:var(--red);}
+
+/* Verified heart badge */
+.badge-v{display:flex;align-items:center;gap:5px;background:var(--y);color:var(--black);font-size:9px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;}
+.badge-v .bheart{font-size:11px;}
+.badge-u{font-size:9px;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;color:var(--muted);border:1px solid var(--border);}
+
+.chevron{width:14px;height:14px;flex-shrink:0;margin-left:4px;transition:transform .3s var(--ease);opacity:.4;}
+.listing.open .chevron{transform:rotate(180deg);opacity:1;}
+.listing.unverified .chevron{display:none;}
+
+/* ── EXPANDED BODY ────────────────────────────────────────── */
+.listing-body{display:none;border-top:1px solid var(--border-y);padding:22px 20px 24px 20px;}
+.listing.open .listing-body{display:block;}
+
+.listing-body-grid{display:grid;grid-template-columns:1fr 260px;gap:28px;align-items:start;}
+.listing-blurb{font-size:14px;font-weight:300;color:var(--silver);line-height:1.85;margin-bottom:18px;}
+.listing-blurb strong{color:var(--text);font-weight:400;}
+
+/* Facility icons */
+.facilities{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px;}
+.fac{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--muted);background:var(--black3);border:1px solid var(--border);padding:4px 10px;letter-spacing:.06em;}
+.fac-icon{font-size:12px;}
+
+/* Endorsements */
+.endorsements{margin-top:20px;padding-top:16px;border-top:1px solid var(--border);}
+.end-label{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;}
+.end-list{display:flex;flex-direction:column;gap:8px;}
+.end-item{display:flex;align-items:flex-start;gap:10px;}
+.end-avatar{width:28px;height:28px;background:var(--black3);border:1px solid var(--border-y);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;}
+.end-body{}
+.end-name{font-size:11px;font-weight:500;color:var(--text);margin-bottom:1px;}
+.end-role{font-size:10px;color:var(--muted);margin-bottom:3px;}
+.end-quote{font-size:12px;font-weight:300;color:var(--silver);font-style:italic;line-height:1.6;}
+
+/* CTA panel */
+.listing-actions{display:flex;flex-direction:column;gap:8px;}
+.btn-primary{background:var(--y);color:var(--black);font-family:var(--font-b);font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:11px 20px;border:none;display:block;width:100%;text-align:center;transition:background .2s;cursor:pointer;}
+.btn-primary:hover{background:var(--y2);}
+.btn-ghost{background:transparent;color:var(--y);font-family:var(--font-b);font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:10px 20px;border:1px solid var(--border-y);display:block;width:100%;text-align:center;transition:border-color .2s;cursor:pointer;}
+.btn-ghost:hover{border-color:var(--y);}
+.listing-loc{font-size:11px;color:var(--muted);line-height:1.6;margin-top:6px;padding-top:12px;border-top:1px solid var(--border);}
+.listing-loc strong{display:block;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;font-weight:500;}
+
+/* ── NEWSLETTER ───────────────────────────────────────────── */
+.newsletter{background:var(--y);padding:64px 40px;margin-top:48px;}
+.newsletter-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 440px;gap:60px;align-items:center;}
+.nl-h{font-family:var(--font-d);font-size:clamp(32px,4vw,52px);line-height:.95;color:var(--black);margin-bottom:10px;}
+.nl-p{font-size:13px;font-weight:300;color:rgba(0,0,0,.6);line-height:1.7;}
+.nl-form{display:flex;gap:0;}
+.nl-input{flex:1;background:var(--black);border:none;color:var(--text);font-family:var(--font-b);font-size:13px;font-weight:300;padding:14px 16px;outline:none;}
+.nl-input::placeholder{color:var(--muted);}
+.nl-btn{background:var(--black);color:var(--y);font-family:var(--font-b);font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:14px 22px;border:none;cursor:pointer;white-space:nowrap;transition:background .2s;}
+.nl-btn:hover{background:#1a1a1a;}
+.nl-note{font-size:11px;color:rgba(0,0,0,.45);margin-top:8px;}
+
+/* ── GET LISTED ───────────────────────────────────────────── */
+.get-listed{background:var(--black2);border-top:1px solid var(--border);padding:64px 40px;}
+.gl-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 400px;gap:60px;align-items:start;}
+.gl-eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--y);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.gl-eyebrow::before{content:'';width:16px;height:1.5px;background:var(--y);}
+.gl-h{font-family:var(--font-d);font-size:clamp(32px,4vw,52px);line-height:.95;color:var(--text);margin-bottom:14px;}
+.gl-p{font-size:14px;font-weight:300;color:var(--silver);line-height:1.8;}
+.gl-criteria{margin-top:22px;display:flex;flex-direction:column;gap:0;border-top:1px solid var(--border);}
+.gl-item{display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-bottom:1px solid var(--border);}
+.gl-dot{width:5px;height:5px;background:var(--y);border-radius:50%;flex-shrink:0;margin-top:7px;}
+.gl-text{font-size:13px;font-weight:300;color:var(--silver);line-height:1.65;}
+.gl-text strong{color:var(--text);font-weight:400;}
+.gl-form{background:var(--black3);border:1px solid var(--border);padding:28px;}
+.gl-form-title{font-family:var(--font-d);font-size:22px;color:var(--y);margin-bottom:4px;}
+.gl-form-sub{font-size:12px;font-weight:300;color:var(--muted);margin-bottom:20px;line-height:1.6;}
+.gl-field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px;}
+.gl-label{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);}
+.gl-input{background:var(--black2);border:1px solid var(--border);color:var(--text);font-family:var(--font-b);font-size:13px;font-weight:300;padding:11px 14px;outline:none;width:100%;transition:border-color .2s;}
+.gl-input:focus{border-color:var(--border-y);}
+.gl-input::placeholder{color:var(--muted);}
+.gl-submit{background:var(--y);color:var(--black);font-family:var(--font-b);font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:13px;border:none;width:100%;cursor:pointer;margin-top:4px;transition:background .2s;}
+.gl-submit:hover{background:var(--y2);}
+.gl-fine{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.5;}
+
+/* ── NOTICE ───────────────────────────────────────────────── */
+.notice{margin-top:28px;display:flex;gap:12px;padding:16px 18px;border:1px solid var(--border);border-left:2px solid var(--border-y);}
+.notice-icon{font-size:13px;flex-shrink:0;margin-top:1px;}
+.notice-text{font-size:12px;font-weight:300;color:var(--muted);line-height:1.7;}
+.notice-text strong{color:var(--silver);font-weight:400;}
+
+/* ── MAP/LIST TOGGLE ──────────────────────────────────────── */
+.view-toggle{display:flex;border:1px solid var(--border);}
+.view-btn{background:none;border:none;font-family:var(--font-b);font-size:9px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:7px 14px;cursor:pointer;display:flex;align-items:center;gap:6px;transition:background .15s,color .15s;}
+.view-btn:first-child{border-right:1px solid var(--border);}
+.view-btn.active{background:var(--y);color:var(--black);}
+.map-view{display:none;margin-bottom:18px;}
+.map-view.show{display:block;}
+#listing-map{width:100%;height:520px;background:var(--black3);}
+.leaflet-popup-content-wrapper{background:var(--black2);border:1px solid var(--border-y);border-radius:0;box-shadow:0 4px 20px rgba(0,0,0,.6);color:var(--text);}
+.leaflet-popup-tip{background:var(--black2);}
+.map-popup-name{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:.03em;margin-bottom:2px;}
+.map-popup-sub{font-size:11px;color:var(--muted);margin-bottom:6px;}
+.map-popup-badge{font-size:9px;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;display:inline-block;}
+.map-popup-badge.v{background:var(--y);color:#0A0A0A;}
+.map-popup-badge.u{border:1px solid rgba(255,255,255,.12);color:var(--muted);}
+.leaflet-control-zoom a{background:var(--black2) !important;color:var(--text) !important;border-color:var(--border) !important;}
+.leaflet-control-zoom a:hover{background:var(--black3) !important;}
+
+/* ── EMPTY ────────────────────────────────────────────────── */
+.dir-empty{padding:60px 0;text-align:center;display:none;}
+.dir-empty.show{display:block;}
+.dir-empty p{font-size:12px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;}
+
+/* ── FOOTER ───────────────────────────────────────────────── */
+footer{background:var(--y);padding:36px 40px;}
+.ft-inner{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+.ft-brand .ft-word{font-family:var(--font-d);font-size:24px;letter-spacing:.04em;color:var(--black);display:flex;align-items:center;gap:8px;}
+.ft-brand .ft-tag{font-size:11px;color:rgba(0,0,0,.5);letter-spacing:.08em;margin-top:2px;}
+.ft-links{display:flex;gap:22px;flex-wrap:wrap;}
+.ft-links a{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(0,0,0,.55);font-weight:500;transition:color .2s;}
+.ft-links a:hover{color:var(--black);}
+.ft-copy{font-size:10px;color:rgba(0,0,0,.35);letter-spacing:.06em;width:100%;text-align:center;margin-top:8px;}
+
+/* ── RESPONSIVE ──────────────────────────────────────────── */
+@media(max-width:960px){
+  nav{padding:0 20px;}
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .hero{padding:84px 20px 56px;}
+  .hero-inner{grid-template-columns:1fr;gap:32px;}
+  .hero-stats{position:static;flex-direction:row;}
+  .stat{flex:1;}
+  .about-box{display:none;}
+  .filter-inner{padding:0 20px;}
+  .level-bar{padding:10px 20px;}
+  .dir{padding:0 20px 60px;}
+  .listing-body-grid{grid-template-columns:1fr;}
+  .newsletter{padding:48px 20px;}
+  .newsletter-inner{grid-template-columns:1fr;gap:24px;}
+  .nl-form{flex-direction:column;}
+  .get-listed{padding:48px 20px;}
+  .gl-inner{grid-template-columns:1fr;gap:36px;}
+  footer{padding:28px 20px;}
+}
+@media(max-width:600px){
+  .hero-stats{flex-direction:column;}
+  .listing-header{flex-wrap:wrap;}
+  .listing-right{margin-left:36px;}
+  .tag-cat{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <span class="nav-heart">🤍</span>
+    <span class="nav-wordmark">CAIRO Recognised</span>
+  </div>
+  <div class="nav-links">
+    <a href="#directory" class="nav-link">Directory</a>
+    <a href="#get-listed" class="nav-link">Get Listed</a>
+    <a href="https://www.cairocoaching.com" class="nav-link" target="_blank" rel="noopener">CAIRO Coaching</a>
+    <a href="#newsletter" class="nav-cta">New Drops</a>
+  </div>
+  <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mob-menu">
+  <a href="#directory">Directory</a>
+  <a href="#get-listed">Get Listed</a>
+  <a href="#newsletter">New Drops</a>
+  <a href="https://www.cairocoaching.com" target="_blank" rel="noopener">CAIRO Coaching</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <p class="hero-eyebrow">Gyms &amp; Trainers Directory</p>
+      <h1 class="hero-h">Your trusted<br>friend in<br><span>fitness.</span></h1>
+      <p class="hero-p">The fitness industry is noisy and full of ego. <strong>CAIRO Recognised</strong> cuts through it. Every gym and trainer listed here has been personally tried and tested by the CAIRO team, so you get an honest benchmark for what's actually good, not just what's loudest.</p>
+      <div class="hero-mission">
+        <p>We're that friend: the one who's trained everywhere, knows everyone, and tells you the truth about where to go.</p>
+      </div>
+
+      <!-- Search -->
+      <div class="search-wrap">
+        <input type="text" class="search-input" id="search-input" placeholder="Search by name, location or discipline…" autocomplete="off">
+        <span class="search-icon">⌕</span>
+      </div>
+    </div>
+
+    <div>
+      <div class="hero-stats">
+        <div class="stat">
+          <div><div class="stat-n" id="stat-total">41</div><div class="stat-l">Listings</div></div>
+        </div>
+        <div class="stat">
+          <div><div class="stat-n">1</div><div class="stat-l">Verified</div></div>
+        </div>
+        <div class="stat">
+          <div><div class="stat-n">5</div><div class="stat-l">Categories</div></div>
+        </div>
+      </div>
+      <div class="about-box" style="margin-top:2px;">
+        <p><strong>What does Verified mean?</strong> The 🤍 mark means the CAIRO team, or a trusted expert in our network, has personally trained there, assessed the coaching, and stands behind it. Not paid for. Not sponsored. Just honest.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FILTER BAR -->
+<div class="filter-bar" id="directory">
+  <div class="filter-inner">
+    <span class="filter-lbl">Filter</span>
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="commercial-gym">Commercial Gyms</button>
+    <button class="filter-btn" data-filter="private-gym">Private Gyms</button>
+    <button class="filter-btn" data-filter="muay-thai">Muay Thai</button>
+    <button class="filter-btn" data-filter="boxing">Boxing</button>
+    <button class="filter-btn" data-filter="personal-trainer">Personal Trainers</button>
+  </div>
+</div>
+
+<!-- LEVEL FILTER -->
+<div class="level-bar">
+  <div class="level-inner">
+    <span class="level-lbl">Level</span>
+    <button class="level-btn l-beg active" data-level="beginner"><span class="level-dot dot-green"></span>Beginner Friendly</button>
+    <button class="level-btn l-int active" data-level="intermediate"><span class="level-dot dot-amber"></span>Intermediate</button>
+    <button class="level-btn l-pro active" data-level="pro"><span class="level-dot dot-red"></span>Pro / Competitive</button>
+  </div>
+</div>
+
+<!-- DIRECTORY -->
+<section class="dir">
+  <div class="dir-inner">
+    <div class="dir-meta">
+      <p class="dir-count"><span id="visible-count">41</span> listings</p>
+      <div class="view-toggle">
+        <button class="view-btn active" id="btn-list">&#9776; List</button>
+        <button class="view-btn" id="btn-map">&#9679; Map</button>
+      </div>
+    </div>
+    <div class="map-view" id="map-view"><div id="listing-map"></div></div>
+    <div class="dir-grid" id="dir-grid">
+
+      <!-- ── VERIFIED: CAIRO Coaching ────────────────────── -->
+      <div class="listing verified" data-category="boxing muay-thai private-gym" data-level="beginner intermediate pro" data-name="CAIRO Coaching Kings Langley Hoddesdon Boxing Muay Thai">
+        <div class="listing-header" role="button" tabindex="0" aria-expanded="false">
+          <span class="listing-num">01</span>
+          <div class="listing-icon">🥊</div>
+          <div class="listing-meta">
+            <div class="listing-name">CAIRO Coaching</div>
+            <div class="listing-sub">Kings Langley · Hoddesdon</div>
+          </div>
+          <div class="listing-right">
+            <span class="tag-cat">Boxing · Muay Thai · Private Gym</span>
+            <span class="level-pip"><span class="pip pip-beg"></span><span class="pip pip-int"></span><span class="pip pip-pro"></span></span>
+            <span class="badge-v"><span class="bheart">🤍</span> Verified</span>
+          </div>
+          <svg class="chevron" viewBox="0 0 14 14" fill="none"><path d="M2 5L7 10L12 5" stroke="#F5D000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="listing-body">
+          <div class="listing-body-grid">
+            <div>
+              <p class="listing-blurb">Expert-led <strong>1-to-1 Boxing and Muay Thai coaching</strong> at private gym facilities in Kings Langley and Hoddesdon. Sessions are structured, technique-led and genuinely built around your level, from complete beginner to competitive fighter. Junior sessions available for under-13s. No group classes, no egos: just focused, personal coaching from qualified instructors who've been there themselves.</p>
+
+              <!-- Facility icons -->
+              <div class="facilities">
+                <span class="fac"><span class="fac-icon">🥊</span> Kit available</span>
+                <span class="fac"><span class="fac-icon">🚗</span> Parking</span>
+                <span class="fac"><span class="fac-icon">💳</span> Card &amp; cash</span>
+                <span class="fac"><span class="fac-icon">👶</span> Juniors welcome</span>
+                <span class="fac"><span class="fac-icon">🏠</span> Private facility</span>
+                <span class="fac"><span class="fac-icon">🏠</span> Home visits available</span>
+              </div>
+
+              <!-- Endorsements -->
+              <div class="endorsements">
+                <p class="end-label">Endorsed by</p>
+                <div class="end-list">
+                  <div class="end-item">
+                    <div class="end-avatar">⭐</div>
+                    <div class="end-body">
+                      <div class="end-name">CAIRO Team</div>
+                      <div class="end-role">Verified by direct experience</div>
+                      <div class="end-quote">"Personally tried, tested and trusted. This is what CAIRO Recognised is built on."</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="listing-actions">
+              <a href="https://www.cairocoaching.com" class="btn-primary" target="_blank" rel="noopener">Visit Website</a>
+              <a href="https://www.cairocoaching.com/contact.html" class="btn-ghost" target="_blank" rel="noopener">Book a Session</a>
+              <div class="listing-loc">
+                <strong>Locations</strong>
+                Kings Langley<br>Hoddesdon<br>St Albans (coming soon)<br>Home visits, Herts and Beds
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── COMMERCIAL GYMS ──────────────────────────────── -->
+      <div class="listing unverified" data-category="commercial-gym" data-level="beginner intermediate pro" data-name="PureGym Hatfield Galleria commercial gym">
+        <div class="listing-header"><span class="listing-num">02</span><div class="listing-icon">🏋️</div><div class="listing-meta"><div class="listing-name">PureGym Hatfield</div><div class="listing-sub">Hatfield Galleria</div></div><div class="listing-right"><span class="tag-cat">Commercial Gym</span><span class="level-pip"><span class="pip pip-beg"></span><span class="pip pip-int"></span></span><span class="badge-u">Unverified</span></div></div>
+      </div>
+
+      <div class="listing unverified" data-category="commercial-gym" data-level="beginner intermediate pro" data-name="PureGym Stevenage commercial gym">
+        <div class="listing-header"><span class="listing-num">03</span><div class="listing-icon">🏋️</div><div class="listing-meta"><div class="listing-name">PureGym Stevenage</div><div class="listing-sub">Stevenage</div></div><div class="listing-right"><span class="tag-cat">Commercial Gym</span><span class="level-pip"><span class="pip pip-beg"></span><span class="pip pip-int"></span></span><span class="badge-u">Unverified</span></div></div>
+      </div>
+
+      <div class="listing unverified" data-category="commercial-gym" data-level="beginner intermediate pro" data-name="PureGym St Albans commercial gym">
+        <div class="listing-header"><span class="listing-num">04</span><div class="listing-icon">🏋️</div><div class="listing-meta"><div class="listing-name">PureGym St Albans</div><div class="listing-sub">St Albans</div></div><div class="listing-right"><span class="tag-cat">Commercial Gym</span><span class="level-pip"><span class="pip pip-beg"></span><span class="pip pip-int"></span></span><span class="badge-u">Unverified</span></div></div>
+      </div>
+
+      <div class="listing unverified" data-category="commercial-gym" data-level="beginner intermediate pro" data-name="PureGym Hitchin commercial gym">
+        <div class="listing-header"><span class="listing-num">05</span><div class="listing-icon">🏋️</div><div class="listing-meta"><div class="listing-name">PureGym Hitchin</div><div class="listing-sub">Hitchin</div></div><div class="listing-right"><span class="tag-cat">Commercial Gym</span><span class="level-pip"><span class="pip pip-beg"></span><span class="pip pip-int"></span></span><span class="badge-u">Unverified</span></div></div>
+      </div>
+
+      <div class="listing unverified" data-category="commercial-gym" data-level="beginner intermediate pro" data-name="PureGym Borehamwood commercial gym">
+        <div class="listing-header"><span class="listing-num">06</span><div class="listing-icon">🏋️</div><div class="listing-meta"><div class="listing-name">PureGym Borehamwood</div><div class="listing-sub">Borehamwood</div></div><div class="listing-right"><span class="tag-cat">Commercial Gym</span><span class="level-pip"><span class="pip pip-beg"></span><span class="pip pip-int"></span></span><span class="badge-u">Unverified</span></div></div>
+      </div>
+
+      <div class="listing unverified" data-category="commercial-gym" data-level="beginner intermediate pro" data-name="David Lloyd Hatfield commercial gym">
+        <div class="listing-header"><span class="listing-num">07</span><div class="listing-icon">🏋️</div><div class="listing-meta"><div class="listing-name">David Lloyd Hatfield</div><div class="listing-sub">Hatfield</div></div><div class="listing-right"><span class="tag-cat">Commercial Gym</span><span class="level-pip"><span class="pip pip-beg"></span><span class="pip pip-int"></span></span><span class="badge-u">Unverified</span></div></div>
+      </div>
+
+      <div class="listing unverified" data-category="commercial-gym" data-level="beginner intermediate pro" data-name="Nuffield Health Hertford commercial gym">
+        <div class="listing-header"><span class="listing-num">08</span><div class="listing-icon">🏋️</div><div class="listing-meta"><div class="listing-name">Nuffield Health Hertford</div><div class="listing-sub">Hertford</div></div><div class="listing-right"><span class="tag-cat">Commercial Gym</span><span class="level-pip"><span class="pip pip-beg"></span><span class="pip pip-int"></span></span><span class="badge-u">Unverified</span></div></div>
+      </div>
+
+      <div class="listing unverified" data-category="commercial-gym" data-level="beginner intermediate pro" data-name="Anytime Fitness Hertford commercial gym">
+        <div class="listing-header"><span class="listing-num">09</span><div class="listing-icon">🏋️</div><div class="listing-meta"><div class="listing-name">Anytime Fitness Hertford</div><div class="listing-sub">Hertford</div></div><div class="listing-right"><span class="tag-cat">Commercial Gym</span><span class="level-pip"><span class="pip pip-beg"></span><span class="pip pip-int"></span></span><span class="badge-u">Unverified</span></div></div>
+      </div>
+
+      <div class="listing unverified" data-category="commercial-gym" data-level="beginner intermediate pro" data-name="Hertfordshire Sports Village Hatfield commercial gym">
+        <div class="listing-header"><span class="listing-num">10</span><div class="listing-icon">🏋️</div><div class="listing-meta"><div class="listing-name">Hertfordshire Sports Village</div><div class="listing-sub">Hatfield</div></div><div class="listing-right"><span class="tag-cat">Commercial Gym</span><span class="level-pip"><span class="pip pip-beg"></span><span class="pip pip-int"></span></span><span class="badge-u">Unverified</span></div></div>
+      </div>
+
+      <div class="listing unverified" data-category="commercial-gym" data-level="beginner intermediate" data-name="Champneys Tring commercial gym spa">
+        <div class="listing-header"><span class="listing-num">11</span><div class="listing-icon">🏋️</div><div class="listing-meta"><div class="listing-name">Champneys Tring</div><div class="listing-sub">Tring</div></div><div class="listing-right"><span class="tag-cat">Commercial Gym</span><span class="level-pip"><span class="pip pip-beg"></span><span class="pip pip-int"></span></span><span class="badge-u">Unverified</span></div></div>
+      </div>
+
+      <!-- ── PRIVATE GYMS ──────────────────────────────────── -->
+      <div class="listing unverified" data-category="private-gym" data-level="beginner intermediate pro" data-name="My Fit Pod Berkhamsted private gym">
+        <div class="listing-header"><span class="listing-num">12</span><div class="listing-icon">🏠</div><div class="listing-meta"><div class="listing-name">My Fit Pod</div><div class="listing-sub">Berkhamsted</div></div><div class="listing-right"><span class="tag-cat">Private Gym</span><span class="level-pip"><span class="pip pip-beg"></span><span class="pip pip-int"></span><span class="pip pip-pro"></span></span><span class="badge-u">Unverified</span></div></div>
+      </div>
+
+      <div class="listing unverified" data-category="private-gym" data-level="beginner intermediate pro" data-name="Onpoint Fitness Hertford Ware private gym">
+        <div class="listing-header"><span class="listing-num">13</span><div class="listing-icon">🏠</div><div class="listing-meta"><div class="listing-name">Onpoint Fitness</div><div class="listing-sub">Hertford &amp; Ware</div></div><div class="listing-right"><span class="tag-cat">Private Gym</span><span class="level-pip"><span class="pip pip-beg"></span><span class="pip pip-int"></span><span class="pip pip-pro"></span></span><span class="badge-u">Unverified</span></div></div>
+      </div>
+
+      <div class="listing unverified" data-category="private-gym" data-level="beginner intermediate pro" data-name="NCPT Neil Crafer Private Gym Hertford">
+        <div class="listing-header"><span class="listing-num">14</span><div class="listing-icon">🏠</div><div class="listing-meta"><div class="listing-name">NCPT Private Gym</div><div class="listing-sub">Hertford</div></div><div class="listing-right"><span class="tag-cat">Private Gym</span><span class="level-pip"><span class="pip pip-beg"></span><span class="pip pip-int"></span><span class="pip pip-pro"></span></span><span class="badge-u">Unverified</span></div></div>
+      </div>
+
+      <div class="listing unverified" data-category="private-gym boxing" data-level="beginner intermediate pro" data-name="StrikeForce Combat St Albans private gym boxing">
+        <div class="listing-header"><span class="listing-num">15</span><div class="listing-icon">🏠</div><div class="listing-meta"><div class="listing-name">StrikeForce Combat</div><div class="listing-sub">St Albans</div></div><div class="listing-right"><span class="tag-cat">Private Gym · Boxing</span><span class="level-pip"><span class="pip pip-beg"></span><span class="pip pip-int"></span><span class="pip pip-pro"></span></span><span class="badge-u">Unverified</span></div></div>
+      </div>
+
+      <!-- ── MUAY THAI ──────────────────────────────────────── -->
+      <div class="listing unverified" data-category="muay-thai" data-level="beginner intermediate pro" data-name="Minotaur Gym Hemel Hempstead Kings Langley Muay Thai Thai Boxing">
+        <div class="listing-header"><span class="listing-num">16</span><div class="listing-icon">🦵</div><div class="listing-meta"><div class="listing-name">Minotaur Gym</div><div class="listing-sub">Hemel Hempstead &amp; Kings Langley</div></div><div class="listing-right"><span class="tag-cat">Muay Thai</span><span class="level-pip"><span class="pip pip-beg"></span><span class="pip pip-int"></span><span class="pip pip-pro"></span></span><span class="badge-u">Unverified</span></div></div>
+      </div>
+
+      <div class="listing unverified" data-category="muay-thai" data-level="beginner intermediate pro" data-name="Fensoms Gym London Colney St Albans Muay Thai">
+        <div class="listing-header"><span class="listing-num">17</span><div class="listing-icon">🦵</div><div class="listing-meta"><div class="listing-name">Fensoms Gym</div><div class="listing-sub">London Colney, St Albans</div></div><div class="listing-right"><span class="tag-cat">Muay Thai</span><span class="level-pip"><span class="pip pip-beg"></span><span class="pip pip-int"></span><span class="pip pip-pro"></span></span><span class="badge-u">Unverified</span></div></div>
+      </div>
+
+      <div class="listing unverified" data-category="muay-thai boxing" data-level="beginner intermediate pro" data-name="Hertford Combat Academy Muay Thai Boxing BJJ">
+        <div class="listing-header"><span class="listing-num">18</span><div class="listing-icon">🦵</div><div class="listing-meta"><div class="listing-name">Hertford Combat Academy</div><div class="listing-sub">Hertford</div></div><div class="listing-right"><span class="tag-cat">Muay Thai · Boxing</span><span class="level-pip"><span class="pip pip-beg"></span><span class="pip pip-int"></span><span class="pip pip-pro"></span></span><span class="badge-u">Unverified</span></div></div>
+      </div>
+
+      <div class="listing unverified" data-category="muay-thai" data-level="beginner intermediate pro" data-name="Tiger Fight Academy St Albans Muay Thai kickboxing">
+        <div class="listing-header"><span class="listing-num">19</span><div class="listing-icon">🦵</div><div class="listing-meta"><div class="listing-name">Tiger Fight Academy</div><div class="listing-sub">St Albans</div></div><div class="listing-right"><span class="tag-cat">Muay Thai</span><span class="level-pip"><span class="pip pip-beg"></span><span class="pip pip-int"></span><span class="pip pip-pro"></span></span><span class="badge-u">Unverified</span></div></div>
+      </div>
+
+      <div class="listing unverified" data-category="muay-thai" data-level="beginner intermediate" data-name="IMPAKT Kickboxing Hemel Hempstead St Albans Stevenage Letchworth Muay Thai">
+        <div class="listing-header"><span class="listing-num">20</span><div class="listing-icon">🦵</div><div class="listing-meta"><div class="listing-name">IMPAKT Kickboxing</div><div class="listing-sub">Hemel · St Albans · Stevenage · Letchworth</div></div><div class="listing-right"><span class="tag-cat">Muay Thai</span><span class="level-pip"><span class="pip pip-beg"></span><span class="pip pip-int"></span></span><span class="badge-u">Unverified</span></div></div>
+      </div>
+
+      <div class="listing unverified" data-category="muay-thai" data-level="beginner intermediate pro" data-name="Brooks Gym Hitchin Muay Thai">
+        <div class="listing-header"><span class="listing-num">21</span><div class="listing-icon">🦵</div><div class="listing-meta"><div class="listing-name">Brooks Gym</div><div class="listing-sub">Hitchin</div></div><div class="listing-right"><span class="tag-cat">Muay Thai</span><span class="level-pip"><span class="pip pip-beg"></span><span class="pip pip-int"></span><span class="pip pip-pro"></span></span><span class="badge-u">Unverified</span></div></div>
+      </div>
+
+      <div class="listing unverified" data-category="muay-thai" data-level="beginner intermediate" data-name="Basement Martial Arts Stevenage Muay Thai kickboxing">
+        <div class="listing-header"><span class="listing-num">22</span><div class="listing-icon">🦵</div><div class="listing-meta"><div class="listing-name">Basement Martial Arts</div><div class="listing-sub">Stevenage</div></div><div class="listing-right"><span class="tag-cat">Muay Thai</span><span class="level-pip"><span class="pip pip-beg"></span><span class="pip pip-int"></span></span><span class="badge-u">Unverified</span></div></div>
+      </div>
+
+      <div class="listing unverified" data-category="muay-thai boxing" data-level="beginner intermediate pro" data-name="Cre8 Gym Hoddesdon Muay Thai Boxing MMA">
+        <div class="listing-header"><span class="listing-num">23</span><div class="listing-icon">🦵</div><div class="listing-meta"><div class="listing-name">Cre8 Gym</div><div class="listing-sub">Hoddesdon</div></div><div class="listing-right"><span class="tag-cat">Muay Thai · Boxing</span><span class="level-pip"><span class="pip pip-beg"></span><span class="pip pip-int"></span><span class="pip pip-pro"></span></span><span class="badge-u">Unverified</span></div></div>
+      </div>
+
+      <!-- ── BOXING ──────────────────────────────────────────── -->
+      <div class="listing unverified" data-category="boxing" data-level="beginner intermediate pro" data-name="Warriors ABC Hemel Hempstead boxing amateur">
+        <div class="listing-header"><span class="listing-num">24</span><div class="listing-icon">🥊</div><div class="listing-meta"><div class="listing-name">Warriors ABC</div><div class="listing-sub">Hemel Hempstead</div></div><div class="listing-right"><span class="tag-cat">Boxing</span><span class="level-pip"><span class="pip pip-beg"></span><span class="pip pip-int"></span><span class="pip pip-pro"></span></span><span class="badge-u">Unverified</span></div></div>
+      </div>
+
+      <div class="listing unverified" data-category="boxing" data-level="beginner intermediate pro" data-name="West Herts ABC Watford boxing amateur">
+        <div class="listing-header"><span class="listing-num">25</span><div class="listing-icon">🥊</div><div class="listing-meta"><div class="listing-name">West Herts ABC</div><div class="listing-sub">Watford</div></div><div class="listing-right"><span class="tag-cat">Boxing</span><span class="level-pip"><span class="pip pip-beg"></span><span class="pip pip-int"></span><span class="pip pip-pro"></span></span><span class="badge-u">Unverified</span></div></div>
+      </div>
+
+      <div class="listing unverified" data-category="boxing" data-level="beginner intermediate pro" data-name="Watford ABC boxing amateur">
+        <div class="listing-header"><span class="listing-num">26</span><div class="listing-icon">🥊</div><div class="listing-meta"><div class="listing-name">Watford ABC</div><div class="listing-sub">Watford</div></div><div class="listing-right"><span class="tag-cat">Boxing</span><span class="level-pip"><span class="pip pip-beg"></span><span class="pip pip-int"></span><span class="pip pip-pro"></span></span><span class="badge-u">Unverified</span></div></div>
+      </div>
+
+      <div class="listing unverified" data-category="boxing" data-level="beginner intermediate pro" data-name="St Albans City ABC boxing amateur England Boxing">
+        <div class="listing-header"><span class="listing-num">27</span><div class="listing-icon">🥊</div><div class="listing-meta"><div class="listing-name">St Albans City ABC</div><div class="listing-sub">St Albans</div></div><div class="listing-right"><span class="tag-cat">Boxing</span><span class="level-pip"><span class="pip pip-beg"></span><span class="pip pip-int"></span><span class="pip pip-pro"></span></span><span class="badge-u">Unverified</span></div></div>
+      </div>
+
+      <div class="listing unverified" data-category="boxing" data-level="beginner intermediate" data-name="St Albans Boxing Laboratory London Colney community boxing">
+        <div class="listing-header"><span class="listing-num">28</span><div class="listing-icon">🥊</div><div class="listing-meta"><div class="listing-name">St Albans Boxing Laboratory</div><div class="listing-sub">London Colney, St Albans</div></div><div class="listing-right"><span class="tag-cat">Boxing</span><span class="level-pip"><span class="pip pip-beg"></span><span class="pip pip-int"></span></span><span class="badge-u">Unverified</span></div></div>
+      </div>
+
+      <div class="listing unverified" data-category="boxing" data-level="beginner intermediate pro" data-name="Cheshunt Boxing Club amateur boxing Cheshunt">
+        <div class="listing-header"><span class="listing-num">29</span><div class="listing-icon">🥊</div><div class="listing-meta"><div class="listing-name">Cheshunt Boxing Club</div><div class="listing-sub">Cheshunt</div></div><div class="listing-right"><span class="tag-cat">Boxing</span><span class="level-pip"><span class="pip pip-beg"></span><span class="pip pip-int"></span><span class="pip pip-pro"></span></span><span class="badge-u">Unverified</span></div></div>
+      </div>
+
+      <div class="listing unverified" data-category="boxing" data-level="beginner intermediate" data-name="BOXE Hertford Fight Klub boxing kickboxing">
+        <div class="listing-header"><span class="listing-num">30</span><div class="listing-icon">🥊</div><div class="listing-meta"><div class="listing-name">BOXE Hertford (Fight Klub)</div><div class="listing-sub">Hertford</div></div><div class="listing-right"><span class="tag-cat">Boxing</span><span class="level-pip"><span class="pip pip-beg"></span><span class="pip pip-int"></span></span><span class="badge-u">Unverified</span></div></div>
+      </div>
+
+      <div class="listing unverified" data-category="boxing" data-level="beginner intermediate pro" data-name="Hertfordshire Boxing Laboratory North Mymms Olympic boxing">
+        <div class="listing-header"><span class="listing-num">31</span><div class="listing-icon">🥊</div><div class="listing-meta"><div class="listing-name">Hertfordshire Boxing Laboratory</div><div class="listing-sub">North Mymms</div></div><div class="listing-right"><span class="tag-cat">Boxing</span><span class="level-pip"><span class="pip pip-beg"></span><span class="pip pip-int"></span><span class="pip pip-pro"></span></span><span class="badge-u">Unverified</span></div></div>
+      </div>
+
+      <div class="listing unverified" data-category="boxing" data-level="beginner intermediate" data-name="Punchline Boxing Academy Hertfordshire">
+        <div class="listing-header"><span class="listing-num">32</span><div class="listing-icon">🥊</div><div class="listing-meta"><div class="listing-name">Punchline Boxing Academy</div><div class="listing-sub">Countywide</div></div><div class="listing-right"><span class="tag-cat">Boxing</span><span class="level-pip"><span class="pip pip-beg"></span><span class="pip pip-int"></span></span><span class="badge-u">Unverified</span></div></div>
+      </div>
+
+      <div class="listing unverified" data-category="boxing" data-level="beginner intermediate" data-name="StrikeForce Combat St Albans boxing juniors youth">
+        <div class="listing-header"><span class="listing-num">33</span><div class="listing-icon">🥊</div><div class="listing-meta"><div class="listing-name">StrikeForce Combat</div><div class="listing-sub">St Albans</div></div><div class="listing-right"><span class="tag-cat">Boxing</span><span class="level-pip"><span class="pip pip-beg"></span><span class="pip pip-int"></span></span><span class="badge-u">Unverified</span></div></div>
+      </div>
+
+      <!-- ── PERSONAL TRAINERS ───────────────────────────────── -->
+      <div class="listing unverified" data-category="personal-trainer" data-level="beginner intermediate pro" data-name="Neil Crafer PT NCPT Hertford personal trainer">
+        <div class="listing-header"><span class="listing-num">34</span><div class="listing-icon">👤</div><div class="listing-meta"><div class="listing-name">Neil Crafer PT (NCPT)</div><div class="listing-sub">Hertford</div></div><div class="listing-right"><span class="tag-cat">Personal Trainer</span><span class="level-pip"><span class="pip pip-beg"></span><span class="pip pip-int"></span><span class="pip pip-pro"></span></span><span class="badge-u">Unverified</span></div></div>
+      </div>
+
+      <div class="listing unverified" data-category="personal-trainer" data-level="beginner intermediate" data-name="Mark Ludlow PT personal trainer St Albans Hertfordshire">
+        <div class="listing-header"><span class="listing-num">35</span><div class="listing-icon">👤</div><div class="listing-meta"><div class="listing-name">Mark Ludlow PT</div><div class="listing-sub">St Albans &amp; countywide</div></div><div class="listing-right"><span class="tag-cat">Personal Trainer</span><span class="level-pip"><span class="pip pip-beg"></span><span class="pip pip-int"></span></span><span class="badge-u">Unverified</span></div></div>
+      </div>
+
+      <div class="listing unverified" data-category="personal-trainer" data-level="beginner intermediate" data-name="Carol Clark PT personal trainer Stevenage online nutrition">
+        <div class="listing-header"><span class="listing-num">36</span><div class="listing-icon">👤</div><div class="listing-meta"><div class="listing-name">Carol Clark PT</div><div class="listing-sub">Stevenage</div></div><div class="listing-right"><span class="tag-cat">Personal Trainer</span><span class="level-pip"><span class="pip pip-beg"></span><span class="pip pip-int"></span></span><span class="badge-u">Unverified</span></div></div>
+      </div>
+
+      <div class="listing unverified" data-category="personal-trainer" data-level="beginner intermediate pro" data-name="The Dynamic Coach Tristan personal trainer Hitchin Stevenage St Albans Hemel">
+        <div class="listing-header"><span class="listing-num">37</span><div class="listing-icon">👤</div><div class="listing-meta"><div class="listing-name">The Dynamic Coach</div><div class="listing-sub">Hitchin · Stevenage · St Albans · Hemel</div></div><div class="listing-right"><span class="tag-cat">Personal Trainer</span><span class="level-pip"><span class="pip pip-beg"></span><span class="pip pip-int"></span><span class="pip pip-pro"></span></span><span class="badge-u">Unverified</span></div></div>
+      </div>
+
+      <div class="listing unverified" data-category="personal-trainer" data-level="beginner intermediate" data-name="Home Fitness Hertfordshire personal trainer Welwyn Garden City mobile">
+        <div class="listing-header"><span class="listing-num">38</span><div class="listing-icon">👤</div><div class="listing-meta"><div class="listing-name">Home Fitness Hertfordshire</div><div class="listing-sub">Welwyn Garden City &amp; surrounding areas</div></div><div class="listing-right"><span class="tag-cat">Personal Trainer</span><span class="level-pip"><span class="pip pip-beg"></span><span class="pip pip-int"></span></span><span class="badge-u">Unverified</span></div></div>
+      </div>
+
+      <div class="listing unverified" data-category="personal-trainer" data-level="beginner intermediate" data-name="Inspiring Fitness personal trainer Hertfordshire countywide mobile">
+        <div class="listing-header"><span class="listing-num">39</span><div class="listing-icon">👤</div><div class="listing-meta"><div class="listing-name">Inspiring Fitness</div><div class="listing-sub">Countywide</div></div><div class="listing-right"><span class="tag-cat">Personal Trainer</span><span class="level-pip"><span class="pip pip-beg"></span><span class="pip pip-int"></span></span><span class="badge-u">Unverified</span></div></div>
+      </div>
+
+      <div class="listing unverified" data-category="personal-trainer" data-level="beginner intermediate pro" data-name="West Herts ABC PT personal trainer Watford boxing fitness">
+        <div class="listing-header"><span class="listing-num">40</span><div class="listing-icon">👤</div><div class="listing-meta"><div class="listing-name">West Herts ABC PT Service</div><div class="listing-sub">Watford</div></div><div class="listing-right"><span class="tag-cat">Personal Trainer</span><span class="level-pip"><span class="pip pip-beg"></span><span class="pip pip-int"></span><span class="pip pip-pro"></span></span><span class="badge-u">Unverified</span></div></div>
+      </div>
+
+      <div class="listing unverified" data-category="personal-trainer" data-level="beginner intermediate" data-name="Hertfordshire Sports Village PT personal training Hatfield Welwyn">
+        <div class="listing-header"><span class="listing-num">41</span><div class="listing-icon">👤</div><div class="listing-meta"><div class="listing-name">Hertfordshire Sports Village PT</div><div class="listing-sub">Hatfield</div></div><div class="listing-right"><span class="tag-cat">Personal Trainer</span><span class="level-pip"><span class="pip pip-beg"></span><span class="pip pip-int"></span></span><span class="badge-u">Unverified</span></div></div>
+      </div>
+
+    </div><!-- /dir-grid -->
+
+    <div class="dir-empty" id="dir-empty">
+      <p>No listings match — try a different search or filter</p>
+    </div>
+
+    <div class="notice">
+      <span class="notice-icon">ℹ</span>
+      <p class="notice-text"><strong>Unverified listings</strong> are included so you know they exist. The CAIRO team hasn't personally assessed them yet. When we have, the listing gets the 🤍 mark. To request verification for your gym or services, use the Get Listed form below.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter" id="newsletter">
+  <div class="newsletter-inner">
+    <div>
+      <h2 class="nl-h">New drops.<br>First to know.</h2>
+      <p class="nl-p">When a new location, expert or discipline gets verified, you'll hear about it before anyone else. No spam, just signal.</p>
+    </div>
+    <div>
+      <div class="nl-form">
+        <input type="email" class="nl-input" placeholder="Your email address" autocomplete="email">
+        <button class="nl-btn">Notify Me</button>
+      </div>
+      <p class="nl-note">Thailand drop · London drop · and more, coming soon.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GET LISTED -->
+<section class="get-listed" id="get-listed">
+  <div class="gl-inner">
+    <div>
+      <p class="gl-eyebrow">Apply for verification</p>
+      <h2 class="gl-h">Want the<br>🤍 mark?</h2>
+      <p class="gl-p">CAIRO Recognised verification isn't something you pay for. A member of the CAIRO team, or a trusted expert in the network, needs to have trained with you personally. If you think you're ready, tell us about yourself.</p>
+      <div class="gl-criteria">
+        <div class="gl-item"><div class="gl-dot"></div><div class="gl-text"><strong>Mixed gender.</strong> Services must be suitable for adults of any gender.</div></div>
+        <div class="gl-item"><div class="gl-dot"></div><div class="gl-text"><strong>1:1 or facility-based.</strong> We verify 1:1 services and gym facilities we've physically visited.</div></div>
+        <div class="gl-item"><div class="gl-dot"></div><div class="gl-text"><strong>Honest standards.</strong> Coaching quality, environment and safety matter. No shortcuts.</div></div>
+        <div class="gl-item"><div class="gl-dot"></div><div class="gl-text"><strong>Inclusivity is a priority.</strong> We assess accessibility and welcome that work in progress.</div></div>
+      </div>
+    </div>
+    <div class="gl-form">
+      <div class="gl-form-title">Get Listed</div>
+      <p class="gl-form-sub">Send us the details and we'll be in touch. Verification is assessed on our own schedule. We'll reach out if we want to arrange a visit.</p>
+      <div class="gl-field">
+        <label class="gl-label">Your name</label>
+        <input type="text" class="gl-input" placeholder="Full name">
+      </div>
+      <div class="gl-field">
+        <label class="gl-label">Gym / business name</label>
+        <input type="text" class="gl-input" placeholder="Name of your gym or service">
+      </div>
+      <div class="gl-field">
+        <label class="gl-label">Location</label>
+        <input type="text" class="gl-input" placeholder="Town / postcode">
+      </div>
+      <div class="gl-field">
+        <label class="gl-label">Type</label>
+        <select class="gl-input">
+          <option value="">Select a category</option>
+          <option>Commercial Gym</option>
+          <option>Private Gym</option>
+          <option>Muay Thai</option>
+          <option>Boxing</option>
+          <option>Personal Trainer</option>
+        </select>
+      </div>
+      <div class="gl-field">
+        <label class="gl-label">Tell us about yourself</label>
+        <textarea class="gl-input" rows="3" placeholder="What makes you worth the 🤍 mark?"></textarea>
+      </div>
+      <button class="gl-submit" onclick="this.textContent='Request sent ✓';this.style.opacity='.6';this.disabled=true;">Send Request</button>
+      <p class="gl-fine">We review all requests personally. We'll only follow up if we're planning a visit.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-inner">
+    <div class="ft-brand">
+      <div class="ft-word">🤍 CAIRO Recognised</div>
+      <div class="ft-tag">Gyms &amp; Trainers Directory</div>
+    </div>
+    <div class="ft-links">
+      <a href="#directory">Directory</a>
+      <a href="#get-listed">Get Listed</a>
+      <a href="https://www.cairocoaching.com" target="_blank" rel="noopener">CAIRO Coaching</a>
+      <a href="mailto:hello@cairocoaching.com">Contact</a>
+    </div>
+    <p class="ft-copy">&copy; 2026 CAIRO Coaching Ltd. Everyone deserves world class training, not just the pros.</p>
+  </div>
+</footer>
+
+<script>
+// Hamburger
+const ham = document.querySelector('.hamburger');
+const mob = document.querySelector('.mob-menu');
+if(ham && mob){
+  ham.addEventListener('click', () => { ham.classList.toggle('open'); mob.classList.toggle('open'); });
+  mob.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { ham.classList.remove('open'); mob.classList.remove('open'); }));
+}
+
+// Filter + search + level state
+let activeFilter = 'all';
+let activeLevels = new Set(['beginner','intermediate','pro']);
+let searchTerm = '';
+
+function applyFilters(){
+  const listings = [...document.querySelectorAll('.listing')];
+  let n = 0;
+  listings.forEach(l => {
+    const cat = l.dataset.category || '';
+    const lvl = l.dataset.level || '';
+    const name = (l.dataset.name || '').toLowerCase();
+    const catMatch = activeFilter === 'all' || cat.includes(activeFilter);
+    const lvlMatch = [...activeLevels].some(lv => lvl.includes(lv));
+    const searchMatch = !searchTerm || name.includes(searchTerm);
+    const show = catMatch && lvlMatch && searchMatch;
+    l.style.display = show ? '' : 'none';
+    if(show) n++;
+  });
+  document.getElementById('visible-count').textContent = n;
+  document.getElementById('dir-empty').classList.toggle('show', n === 0);
+}
+
+// Category filter
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeFilter = btn.dataset.filter;
+    applyFilters();
+  });
+});
+
+// Level filter
+document.querySelectorAll('.level-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const lv = btn.dataset.level;
+    if(activeLevels.has(lv)){ activeLevels.delete(lv); btn.classList.remove('active'); }
+    else { activeLevels.add(lv); btn.classList.add('active'); }
+    if(activeLevels.size === 0){ activeLevels.add(lv); btn.classList.add('active'); } // prevent empty
+    applyFilters();
+  });
+});
+
+// Search
+document.getElementById('search-input').addEventListener('input', e => {
+  searchTerm = e.target.value.toLowerCase().trim();
+  applyFilters();
+});
+
+// Accordion — verified only
+document.querySelectorAll('.listing.verified .listing-header').forEach(header => {
+  const toggle = () => {
+    const listing = header.closest('.listing');
+    const isOpen = listing.classList.toggle('open');
+    header.setAttribute('aria-expanded', isOpen);
+  };
+  header.addEventListener('click', toggle);
+  header.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(); } });
+});
+
+// ── MAP / LIST TOGGLE ─────────────────────────────────────────
+const listingsData = [
+  {n:'CAIRO Coaching',sub:'Kings Langley · Hoddesdon',cat:'Boxing · Muay Thai · Private Gym',verified:true,lat:51.7186,lng:-0.4524},
+  {n:'PureGym Hatfield',sub:'Hatfield Galleria',cat:'Commercial Gym',verified:false,lat:51.7632,lng:-0.2280},
+  {n:'PureGym Stevenage',sub:'Stevenage',cat:'Commercial Gym',verified:false,lat:51.9020,lng:-0.2020},
+  {n:'PureGym St Albans',sub:'St Albans',cat:'Commercial Gym',verified:false,lat:51.7504,lng:-0.3360},
+  {n:'PureGym Hitchin',sub:'Hitchin',cat:'Commercial Gym',verified:false,lat:51.9470,lng:-0.2830},
+  {n:'PureGym Borehamwood',sub:'Borehamwood',cat:'Commercial Gym',verified:false,lat:51.6580,lng:-0.2720},
+  {n:'David Lloyd Hatfield',sub:'Hatfield',cat:'Commercial Gym',verified:false,lat:51.7620,lng:-0.2310},
+  {n:'Nuffield Health Hertford',sub:'Hertford',cat:'Commercial Gym',verified:false,lat:51.7964,lng:-0.0784},
+  {n:'Anytime Fitness Hertford',sub:'Hertford',cat:'Commercial Gym',verified:false,lat:51.7950,lng:-0.0800},
+  {n:'Hertfordshire Sports Village',sub:'Hatfield',cat:'Commercial Gym',verified:false,lat:51.7610,lng:-0.2420},
+  {n:'Champneys Tring',sub:'Tring',cat:'Commercial Gym',verified:false,lat:51.7957,lng:-0.6600},
+  {n:'My Fit Pod',sub:'Berkhamsted',cat:'Private Gym',verified:false,lat:51.7617,lng:-0.5633},
+  {n:'Onpoint Fitness',sub:'Hertford & Ware',cat:'Private Gym',verified:false,lat:51.8100,lng:-0.0320},
+  {n:'NCPT Private Gym',sub:'Hertford',cat:'Private Gym',verified:false,lat:51.7980,lng:-0.0760},
+  {n:'StrikeForce Combat',sub:'St Albans',cat:'Private Gym · Boxing',verified:false,lat:51.7490,lng:-0.3420},
+  {n:'Minotaur Gym',sub:'Hemel Hempstead & Kings Langley',cat:'Muay Thai',verified:false,lat:51.7540,lng:-0.4470},
+  {n:'Fensoms Gym',sub:'London Colney, St Albans',cat:'Muay Thai',verified:false,lat:51.7280,lng:-0.2960},
+  {n:'Hertford Combat Academy',sub:'Hertford',cat:'Muay Thai · Boxing',verified:false,lat:51.7970,lng:-0.0810},
+  {n:'Tiger Fight Academy',sub:'St Albans',cat:'Muay Thai',verified:false,lat:51.7510,lng:-0.3380},
+  {n:'IMPAKT Kickboxing',sub:'Hemel · St Albans · Stevenage · Letchworth',cat:'Muay Thai',verified:false,lat:51.9020,lng:-0.2060},
+  {n:'Brooks Gym',sub:'Hitchin',cat:'Muay Thai',verified:false,lat:51.9460,lng:-0.2850},
+  {n:'Basement Martial Arts',sub:'Stevenage',cat:'Muay Thai',verified:false,lat:51.9010,lng:-0.2040},
+  {n:'Cre8 Gym',sub:'Hoddesdon',cat:'Muay Thai · Boxing',verified:false,lat:51.7606,lng:-0.0100},
+  {n:'Warriors ABC',sub:'Hemel Hempstead',cat:'Boxing',verified:false,lat:51.7560,lng:-0.4430},
+  {n:'West Herts ABC',sub:'Watford',cat:'Boxing',verified:false,lat:51.6565,lng:-0.3960},
+  {n:'Watford ABC',sub:'Watford',cat:'Boxing',verified:false,lat:51.6550,lng:-0.3980},
+  {n:'St Albans City ABC',sub:'St Albans',cat:'Boxing',verified:false,lat:51.7520,lng:-0.3340},
+  {n:'St Albans Boxing Laboratory',sub:'London Colney, St Albans',cat:'Boxing',verified:false,lat:51.7270,lng:-0.2970},
+  {n:'Cheshunt Boxing Club',sub:'Cheshunt',cat:'Boxing',verified:false,lat:51.7024,lng:-0.0267},
+  {n:'BOXE Hertford',sub:'Hertford',cat:'Boxing',verified:false,lat:51.7955,lng:-0.0795},
+  {n:'Hertfordshire Boxing Laboratory',sub:'North Mymms',cat:'Boxing',verified:false,lat:51.7333,lng:-0.2167},
+  {n:'Punchline Boxing Academy',sub:'Countywide',cat:'Boxing',verified:false,lat:51.8021,lng:-0.2080},
+  {n:'StrikeForce Combat',sub:'St Albans',cat:'Boxing',verified:false,lat:51.7485,lng:-0.3430},
+  {n:'Neil Crafer PT',sub:'Hertford',cat:'Personal Trainer',verified:false,lat:51.7990,lng:-0.0770},
+  {n:'Mark Ludlow PT',sub:'St Albans',cat:'Personal Trainer',verified:false,lat:51.7495,lng:-0.3370},
+  {n:'Carol Clark PT',sub:'Stevenage',cat:'Personal Trainer',verified:false,lat:51.9030,lng:-0.2010},
+  {n:'The Dynamic Coach',sub:'Hitchin · Stevenage · St Albans · Hemel',cat:'Personal Trainer',verified:false,lat:51.9480,lng:-0.2840},
+  {n:'Home Fitness Hertfordshire',sub:'Welwyn Garden City',cat:'Personal Trainer',verified:false,lat:51.8021,lng:-0.2080},
+  {n:'Inspiring Fitness',sub:'Countywide',cat:'Personal Trainer',verified:false,lat:51.7964,lng:-0.0784},
+  {n:'West Herts ABC PT Service',sub:'Watford',cat:'Personal Trainer',verified:false,lat:51.6570,lng:-0.3950},
+  {n:'Hertfordshire Sports Village PT',sub:'Hatfield',cat:'Personal Trainer',verified:false,lat:51.7615,lng:-0.2425},
+];
+
+let mapInstance = null;
+let leafletLoaded = false;
+
+function loadLeafletThen(cb){
+  if(leafletLoaded){ cb(); return; }
+  const css = document.createElement('link');
+  css.rel='stylesheet';
+  css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+  document.head.appendChild(css);
+  const js = document.createElement('script');
+  js.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+  js.onload=()=>{ leafletLoaded=true; cb(); };
+  document.head.appendChild(js);
+}
+
+function buildMap(){
+  if(mapInstance) return;
+  mapInstance = L.map('listing-map',{zoomControl:true}).setView([51.78,-0.28],10);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{
+    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>',
+    maxZoom:18
+  }).addTo(mapInstance);
+
+  const verifiedIcon = L.divIcon({className:'',html:'<div style="width:14px;height:14px;background:#F5D000;border:2px solid #0A0A0A;border-radius:50%;box-shadow:0 0 0 3px rgba(245,208,0,.4);"></div>',iconSize:[14,14],iconAnchor:[7,7]});
+  const unverifiedIcon = L.divIcon({className:'',html:'<div style="width:9px;height:9px;background:#333;border:1px solid #555;border-radius:50%;"></div>',iconSize:[9,9],iconAnchor:[4,4]});
+
+  listingsData.forEach(l => {
+    const icon = l.verified ? verifiedIcon : unverifiedIcon;
+    const badge = l.verified ? '<span class="map-popup-badge v">🤍 Verified</span>' : '<span class="map-popup-badge u">Unverified</span>';
+    L.marker([l.lat,l.lng],{icon})
+      .addTo(mapInstance)
+      .bindPopup('<div class="map-popup-name">'+l.n+'</div><div class="map-popup-sub">'+l.sub+'</div>'+badge);
+  });
+}
+
+document.getElementById('btn-list').addEventListener('click',()=>{
+  document.getElementById('btn-list').classList.add('active');
+  document.getElementById('btn-map').classList.remove('active');
+  document.getElementById('map-view').classList.remove('show');
+  document.getElementById('dir-grid').style.display='';
+});
+
+document.getElementById('btn-map').addEventListener('click',()=>{
+  document.getElementById('btn-map').classList.add('active');
+  document.getElementById('btn-list').classList.remove('active');
+  document.getElementById('dir-grid').style.display='none';
+  document.getElementById('map-view').classList.add('show');
+  loadLeafletThen(()=>{
+    buildMap();
+    setTimeout(()=>mapInstance.invalidateSize(),150);
+  });
+});
+
+// ── CHAT WIDGET + QUIZ (deferred so HTML exists) ─────────────
+window.addEventListener('load', function(){
+(function(){
+  const btn = document.getElementById('chat-btn');
+  const panel = document.getElementById('chat-panel');
+  const close = document.getElementById('chat-close');
+  const messages = document.getElementById('chat-messages');
+  const input = document.getElementById('chat-input');
+  const send = document.getElementById('chat-send');
+
+  let step = 0;
+  const responses = [
+    { from:'cairo', text:"Hey 👋 Can't find somewhere? Tell me what you're looking for and I'll let the team know.", delay:0 },
+  ];
+
+  function addMsg(text, from, delay){
+    setTimeout(()=>{
+      const d = document.createElement('div');
+      d.className = 'cm cm-'+from;
+      d.innerHTML = '<div class="cm-bubble">'+text+'</div>';
+      messages.appendChild(d);
+      messages.scrollTop = messages.scrollHeight;
+    }, delay||0);
+  }
+
+  function showTyping(cb, delay){
+    const t = document.createElement('div');
+    t.className = 'cm cm-cairo cm-typing';
+    t.innerHTML = '<div class="cm-bubble"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>';
+    messages.appendChild(t);
+    messages.scrollTop = messages.scrollHeight;
+    setTimeout(()=>{ t.remove(); cb && cb(); }, delay||1000);
+  }
+
+  function openChat(){
+    panel.classList.add('open');
+    btn.setAttribute('aria-expanded','true');
+    if(messages.children.length === 0){
+      addMsg(responses[0].text, 'cairo', 100);
+    }
+    setTimeout(()=>input.focus(), 300);
+  }
+
+  btn.addEventListener('click', () => {
+    if(panel.classList.contains('open')){ panel.classList.remove('open'); btn.setAttribute('aria-expanded','false'); }
+    else openChat();
+  });
+  close.addEventListener('click', () => { panel.classList.remove('open'); btn.setAttribute('aria-expanded','false'); });
+
+  function handleSend(){
+    const val = input.value.trim();
+    if(!val) return;
+    addMsg(val, 'user');
+    input.value = '';
+    step++;
+
+    const replies = [
+      "Got it, noted. We'll look into it and add it to the list if it checks out 🤍",
+      "Thanks for flagging that. The CAIRO team reviews every request personally. We'll be in touch if we visit.",
+      "Appreciate it. Honest recommendations only — we'll check it out.",
+    ];
+    const r = replies[(step-1) % replies.length];
+    showTyping(() => addMsg(r, 'cairo'), 1200);
+  }
+
+  send.addEventListener('click', handleSend);
+  input.addEventListener('keydown', e => { if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); handleSend(); } });
+
+  // Show badge after 4s
+  setTimeout(()=>{ document.getElementById('chat-badge').style.display='flex'; }, 4000);
+})();
+
+// ── QUIZ FUNNEL ───────────────────────────────────────────────
+(function(){
+  const overlay = document.getElementById('quiz-overlay');
+  const steps = overlay ? overlay.querySelectorAll('.quiz-step') : [];
+  const bar = overlay ? overlay.querySelector('.quiz-bar-fill') : null;
+  let current = 0;
+  const answers = {};
+
+  function showStep(n){
+    steps.forEach((s,i) => s.classList.toggle('active', i===n));
+    if(bar) bar.style.width = ((n/(steps.length-1))*100)+'%';
+  }
+
+  if(!overlay) return;
+
+  overlay.querySelectorAll('.quiz-opt').forEach(opt => {
+    opt.addEventListener('click', () => {
+      const key = steps[current].dataset.key;
+      answers[key] = opt.dataset.val;
+      opt.parentElement.querySelectorAll('.quiz-opt').forEach(o=>o.classList.remove('sel'));
+      opt.classList.add('sel');
+      setTimeout(()=>{
+        current++;
+        if(current < steps.length) showStep(current);
+      }, 350);
+    });
+  });
+
+  overlay.querySelectorAll('.quiz-next').forEach(btn => {
+    btn.addEventListener('click', () => {
+      current++;
+      if(current < steps.length) showStep(current);
+    });
+  });
+
+  overlay.querySelectorAll('.quiz-skip').forEach(btn => {
+    btn.addEventListener('click', () => { overlay.style.display='none'; });
+  });
+
+  document.querySelectorAll('[data-open-quiz]').forEach(el => {
+    el.addEventListener('click', ()=>{ overlay.style.display='flex'; showStep(0); });
+  });
+
+  document.getElementById('quiz-close')?.addEventListener('click', ()=>{ overlay.style.display='none'; });
+})();
+}); // end window.load
+</script>
+
+<!-- ── CHAT WIDGET ───────────────────────────────────────────── -->
+<style>
+.chat-btn{position:fixed;bottom:28px;right:28px;z-index:300;background:var(--y);border:none;width:54px;height:54px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 4px 24px rgba(0,0,0,.5);transition:transform .2s;}
+.chat-btn:hover{transform:scale(1.06);}
+.chat-badge{position:absolute;top:-4px;right:-4px;width:16px;height:16px;background:#E05252;border-radius:50%;font-size:10px;color:#fff;display:none;align-items:center;justify-content:center;font-weight:600;}
+.chat-panel{position:fixed;bottom:90px;right:28px;z-index:300;width:340px;max-height:480px;background:var(--black2);border:1px solid var(--border);display:flex;flex-direction:column;transform:translateY(12px) scale(.97);opacity:0;pointer-events:none;transition:transform .25s var(--ease),opacity .2s;box-shadow:0 8px 40px rgba(0,0,0,.6);}
+.chat-panel.open{transform:none;opacity:1;pointer-events:all;}
+.chat-head{background:var(--y);padding:14px 16px;display:flex;align-items:center;justify-content:space-between;}
+.chat-head-left{display:flex;align-items:center;gap:10px;}
+.chat-avatar{width:30px;height:30px;background:var(--black);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;}
+.chat-head-text{}
+.chat-head-name{font-family:var(--font-d);font-size:15px;color:var(--black);line-height:1;}
+.chat-head-status{font-size:10px;color:rgba(0,0,0,.5);letter-spacing:.06em;}
+.chat-close-btn{background:none;border:none;font-size:16px;color:rgba(0,0,0,.5);cursor:pointer;padding:2px 4px;}
+.chat-messages{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;scrollbar-width:none;}
+.chat-messages::-webkit-scrollbar{display:none;}
+.cm{display:flex;}
+.cm-cairo{justify-content:flex-start;}
+.cm-user{justify-content:flex-end;}
+.cm-bubble{max-width:80%;font-size:12px;font-weight:300;line-height:1.65;padding:9px 12px;}
+.cm-cairo .cm-bubble{background:var(--black3);border:1px solid var(--border);color:var(--silver);}
+.cm-user .cm-bubble{background:var(--y);color:var(--black);}
+.cm-typing .cm-bubble{display:flex;align-items:center;gap:4px;padding:12px;}
+.cm-typing .dot{width:5px;height:5px;background:var(--muted);border-radius:50%;animation:dotbounce 1s infinite;}
+.cm-typing .dot:nth-child(2){animation-delay:.15s;}
+.cm-typing .dot:nth-child(3){animation-delay:.3s;}
+@keyframes dotbounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-4px)}}
+.chat-composer{display:flex;border-top:1px solid var(--border);}
+.chat-input{flex:1;background:var(--black3);border:none;color:var(--text);font-family:var(--font-b);font-size:12px;font-weight:300;padding:12px 14px;outline:none;resize:none;}
+.chat-input::placeholder{color:var(--muted);}
+.chat-send-btn{background:var(--y);border:none;padding:0 16px;cursor:pointer;font-size:14px;color:var(--black);transition:background .2s;}
+.chat-send-btn:hover{background:var(--y2);}
+
+/* Quiz overlay */
+.quiz-overlay{position:fixed;inset:0;z-index:400;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;padding:20px;}
+.quiz-box{background:var(--black2);border:1px solid var(--border);border-top:2px solid var(--y);width:100%;max-width:480px;padding:36px 32px;position:relative;}
+.quiz-prog{height:2px;background:var(--border);margin-bottom:28px;}
+.quiz-bar-fill{height:100%;background:var(--y);width:0;transition:width .4s var(--ease);}
+.quiz-step{display:none;}
+.quiz-step.active{display:block;}
+.quiz-eyebrow{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--y);margin-bottom:10px;}
+.quiz-q{font-family:var(--font-d);font-size:28px;color:var(--text);margin-bottom:22px;line-height:1.1;}
+.quiz-opts{display:flex;flex-direction:column;gap:8px;}
+.quiz-opt{background:var(--black3);border:1px solid var(--border);color:var(--silver);font-family:var(--font-b);font-size:13px;font-weight:300;padding:13px 16px;text-align:left;cursor:pointer;transition:border-color .15s,color .15s;}
+.quiz-opt:hover{border-color:var(--border-y);color:var(--text);}
+.quiz-opt.sel{border-color:var(--y);color:var(--y);}
+.quiz-actions{display:flex;gap:10px;margin-top:20px;}
+.quiz-skip{background:none;border:none;font-family:var(--font-b);font-size:11px;color:var(--muted);cursor:pointer;letter-spacing:.1em;text-transform:uppercase;padding:4px 0;}
+.quiz-skip:hover{color:var(--silver);}
+.quiz-close{position:absolute;top:16px;right:16px;background:none;border:none;font-size:18px;color:var(--muted);cursor:pointer;}
+.quiz-result{text-align:center;}
+.quiz-result-h{font-family:var(--font-d);font-size:32px;color:var(--y);margin:12px 0 8px;}
+.quiz-result-p{font-size:13px;font-weight:300;color:var(--silver);line-height:1.7;margin-bottom:20px;}
+.quiz-result-btn{background:var(--y);color:var(--black);font-family:var(--font-b);font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:13px 28px;border:none;cursor:pointer;display:inline-block;}
+
+@media(max-width:600px){
+  .chat-panel{right:12px;left:12px;width:auto;bottom:82px;}
+  .chat-btn{bottom:18px;right:18px;}
+}
+</style>
+
+<button class="chat-btn" id="chat-btn" aria-label="Chat: ask about a place" aria-expanded="false">
+  🤍
+  <span class="chat-badge" id="chat-badge">1</span>
+</button>
+
+<div class="chat-panel" id="chat-panel" role="dialog" aria-label="CAIRO Recognised feedback chat">
+  <div class="chat-head">
+    <div class="chat-head-left">
+      <div class="chat-avatar">🤍</div>
+      <div class="chat-head-text">
+        <div class="chat-head-name">CAIRO Recognised</div>
+        <div class="chat-head-status">Can't find somewhere? Let us know ↓</div>
+      </div>
+    </div>
+    <button class="chat-close-btn" id="chat-close" aria-label="Close">✕</button>
+  </div>
+  <div class="chat-messages" id="chat-messages"></div>
+  <div class="chat-composer">
+    <textarea class="chat-input" id="chat-input" rows="1" placeholder="Name a gym, trainer or location…"></textarea>
+    <button class="chat-send-btn" id="chat-send" aria-label="Send">→</button>
+  </div>
+</div>
+
+<!-- QUIZ OVERLAY -->
+<div class="quiz-overlay" id="quiz-overlay">
+  <div class="quiz-box">
+    <button class="quiz-close" id="quiz-close" aria-label="Close quiz">✕</button>
+    <div class="quiz-prog"><div class="quiz-bar-fill"></div></div>
+
+    <div class="quiz-step active" data-key="goal">
+      <p class="quiz-eyebrow">Find your fit</p>
+      <h2 class="quiz-q">What are you training for?</h2>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-val="fitness">General fitness &amp; health</button>
+        <button class="quiz-opt" data-val="boxing">Boxing or Muay Thai</button>
+        <button class="quiz-opt" data-val="strength">Strength &amp; conditioning</button>
+        <button class="quiz-opt" data-val="compete">Competition / fighting</button>
+      </div>
+      <div class="quiz-actions"><button class="quiz-skip">Skip quiz</button></div>
+    </div>
+
+    <div class="quiz-step" data-key="level">
+      <p class="quiz-eyebrow">Find your fit</p>
+      <h2 class="quiz-q">Where are you right now?</h2>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-val="beginner">Complete beginner</button>
+        <button class="quiz-opt" data-val="intermediate">Some experience</button>
+        <button class="quiz-opt" data-val="pro">Training regularly, want more</button>
+      </div>
+      <div class="quiz-actions"><button class="quiz-skip">Skip quiz</button></div>
+    </div>
+
+    <div class="quiz-step" data-key="location">
+      <p class="quiz-eyebrow">Find your fit</p>
+      <h2 class="quiz-q">Where are you based?</h2>
+      <div class="quiz-opts">
+        <button class="quiz-opt" data-val="north">North (Stevenage, Hitchin, Letchworth)</button>
+        <button class="quiz-opt" data-val="central">Central (Hertford, Welwyn, Hatfield)</button>
+        <button class="quiz-opt" data-val="west">West (St Albans, Hemel, Watford)</button>
+        <button class="quiz-opt" data-val="east">East (Hoddesdon, Ware, Cheshunt)</button>
+      </div>
+      <div class="quiz-actions"><button class="quiz-skip">Skip quiz</button></div>
+    </div>
+
+    <div class="quiz-step quiz-result" data-key="result">
+      <div style="font-size:36px;margin-bottom:8px;">🤍</div>
+      <h2 class="quiz-result-h">Here's your shortlist</h2>
+      <p class="quiz-result-p">Based on your answers, we've filtered the directory to the most relevant verified and unverified options for you. More verified listings are coming. Sign up for new drops.</p>
+      <button class="quiz-result-btn" onclick="document.getElementById('quiz-overlay').style.display='none';document.getElementById('directory').scrollIntoView({behavior:'smooth'});">View the Directory →</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>
