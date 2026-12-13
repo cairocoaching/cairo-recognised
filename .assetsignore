@@ -1,0 +1,6 @@
+.git
+.assetsignore
+wrangler.jsonc
+worker
+password-gate
+node_modules

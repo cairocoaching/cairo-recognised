@@ -1,0 +1,19 @@
+{
+  // CAIRO Says: static site plus a small worker that emails form submissions
+  "name": "cairo-recognised",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-08-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "not_found_handling": "none"
+  },
+  // Free Cloudflare Email Routing send: only to this verified address
+  "send_email": [
+    { "name": "SAYS_MAIL", "destination_address": "cairocoachingltd@gmail.com" }
+  ],
+  "vars": {
+    "MAIL_FROM": "says@cairocoaching.com",
+    "MAIL_TO": "cairocoachingltd@gmail.com"
+  }
+}
