@@ -896,17 +896,20 @@ window.addEventListener('load', function(){
 
   let step = 0;
   const responses = [
-    { from:'cairo', text:"Hey 👋 Can't find somewhere? Tell me what you're looking for and I'll let the team know.", delay:0 },
+    { from:'cairo', text:"Looking for somewhere to train? Ask me for a gym by name, or something like \u201cverified Muay Thai near AL1\u201d, \u201cboxing near me\u201d or \u201cPT in Hertford\u201d.", delay:0 },
   ];
 
   function addMsg(text, from, delay){
-    setTimeout(()=>{
+    const put = fn => delay ? setTimeout(fn, delay) : fn();
+    put(()=>{
       const d = document.createElement('div');
       d.className = 'cm cm-'+from;
-      d.innerHTML = '<div class="cm-bubble">'+text+'</div>';
+      const b = document.createElement('div'); b.className = 'cm-bubble';
+      if(typeof text === 'string') b.textContent = text; else b.appendChild(text);
+      d.appendChild(b);
       messages.appendChild(d);
       messages.scrollTop = messages.scrollHeight;
-    }, delay||0);
+    });
   }
 
   function showTyping(cb, delay){
@@ -933,20 +936,201 @@ window.addEventListener('load', function(){
   });
   close.addEventListener('click', () => { panel.classList.remove('open'); btn.setAttribute('aria-expanded','false'); });
 
-  function handleSend(){
+  // ── Chat brain: answers from the directory itself ──
+  const norm = t => (t||'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
+  const STOP = new Set('a an the and or of in at on near nearby close closest nearest to from for me my i im id like want need any is are there do does you have know about what whats where wheres which who find finding looking look gym gyms place places club clubs good best tell please some around area can could show list with by get give one ones that thats somewhere someone within miles mile mi km of it its'.split(' '));
+  const DISC = [
+    {key:'muay-thai', label:'Muay Thai gyms', one:'Muay Thai gym', words:['muay','thai','kickboxing','kick','mma','martial']},
+    {key:'boxing', label:'boxing gyms', one:'boxing gym', words:['boxing','box','boxer']},
+    {key:'personal-trainer', label:'personal trainers', one:'personal trainer', words:['pt','pts','personal','trainer','trainers','coach','coaches','coaching']},
+    {key:'commercial-gym', label:'commercial gyms', one:'commercial gym', words:['commercial','chain','membership']},
+    {key:'private-gym', label:'private gyms', one:'private gym', words:['private','studio']},
+  ];
+  const LEVEL = [{key:'beginner',words:['beginner','beginners','novice','starting']},{key:'pro',words:['pro','competitive','fighter','compete','advanced']}];
+  const VWORDS = ['verified','recognised','recognized','recommended','trusted','approved','vetted','endorsed'];
+  // Approximate town centres for Hertfordshire, Bedfordshire and the edges
+  const TOWNS = {'st albans':[51.752,-0.336],'watford':[51.656,-0.396],'hemel hempstead':[51.753,-0.448],'hemel':[51.753,-0.448],'stevenage':[51.902,-0.202],'hitchin':[51.949,-0.283],'hatfield':[51.763,-0.228],'welwyn garden city':[51.801,-0.204],'welwyn':[51.831,-0.214],'wgc':[51.801,-0.204],'hertford':[51.796,-0.078],'ware':[51.811,-0.028],'hoddesdon':[51.761,-0.011],'broxbourne':[51.746,-0.019],'cheshunt':[51.700,-0.033],'waltham cross':[51.686,-0.033],'harpenden':[51.815,-0.356],'berkhamsted':[51.760,-0.565],'tring':[51.795,-0.659],'kings langley':[51.713,-0.457],'abbots langley':[51.701,-0.416],'borehamwood':[51.657,-0.272],'bushey':[51.643,-0.360],'radlett':[51.685,-0.318],'rickmansworth':[51.639,-0.473],'chorleywood':[51.650,-0.518],'potters bar':[51.693,-0.180],'london colney':[51.726,-0.299],'north mymms':[51.733,-0.217],'letchworth':[51.979,-0.229],'baldock':[51.989,-0.188],'royston':[52.048,-0.024],'bishops stortford':[51.872,0.159],'sawbridgeworth':[51.814,0.150],'buntingford':[51.945,-0.018],'luton':[51.879,-0.417],'dunstable':[51.886,-0.521],'leighton buzzard':[51.917,-0.660],'bedford':[52.136,-0.466],'ampthill':[52.027,-0.495],'flitwick':[52.003,-0.496],'biggleswade':[52.087,-0.264],'sandy':[52.131,-0.297],'barnet':[51.653,-0.200],'enfield':[51.652,-0.081]};
+  // Postcode districts to towns, used when the live postcode lookup can't be reached
+  const DISTRICTS = {AL1:'st albans',AL2:'london colney',AL3:'st albans',AL4:'st albans',AL5:'harpenden',AL6:'welwyn',AL7:'welwyn garden city',AL8:'welwyn garden city',AL9:'hatfield',AL10:'hatfield',HP1:'hemel hempstead',HP2:'hemel hempstead',HP3:'hemel hempstead',HP4:'berkhamsted',HP23:'tring',SG1:'stevenage',SG2:'stevenage',SG3:'welwyn',SG4:'hitchin',SG5:'hitchin',SG6:'letchworth',SG7:'baldock',SG8:'royston',SG9:'buntingford',SG10:'ware',SG11:'ware',SG12:'ware',SG13:'hertford',SG14:'hertford',SG15:'flitwick',SG16:'biggleswade',SG17:'biggleswade',SG18:'biggleswade',SG19:'sandy',WD3:'rickmansworth',WD4:'kings langley',WD5:'abbots langley',WD6:'borehamwood',WD7:'radlett',WD17:'watford',WD18:'watford',WD19:'watford',WD23:'bushey',WD24:'watford',WD25:'watford',EN6:'potters bar',EN7:'cheshunt',EN8:'cheshunt',EN9:'waltham cross',EN10:'broxbourne',EN11:'hoddesdon',EN1:'enfield',EN2:'enfield',EN3:'enfield',EN4:'barnet',EN5:'barnet',LU1:'luton',LU2:'luton',LU3:'luton',LU4:'luton',LU5:'dunstable',LU6:'dunstable',LU7:'leighton buzzard',MK40:'bedford',MK41:'bedford',MK42:'bedford',MK45:'ampthill',CM21:'sawbridgeworth',CM22:'bishops stortford',CM23:'bishops stortford'};
+  const TOWN_KEYS = Object.keys(TOWNS).sort((a,b) => b.length - a.length);
+  const PC_FULL = /\b([a-z]{1,2}\d[a-z\d]?)\s*(\d[a-z]{2})\b/i;
+  const PC_OUT = /\b((?:al|hp|sg|wd|en|lu|mk|cm|ha|n|nw)\d{1,2}[a-z]?)\b/i;
+  const title = t => t.replace(/\b\w/g, c => c.toUpperCase());
+  const miles = (a,b,c,d) => { const r=x=>x*Math.PI/180, R=3958.8; const h=Math.sin(r(c-a)/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(r(d-b)/2)**2; return 2*R*Math.asin(Math.sqrt(h)); };
+  const COORDS = {'CAIRO Coaching':[[51.7606,-0.0100]]}; // second CAIRO site: Hoddesdon
+  try { (typeof listingsData !== 'undefined' ? listingsData : []).forEach(d => { (COORDS[d.n] = COORDS[d.n] || []).push([d.lat, d.lng]); }); } catch(e){}
+
+  const entries = () => { return [...document.querySelectorAll('.listing')].map(el => {
+    const q = c => (el.querySelector(c)?.textContent || '').trim();
+    const name = q('.listing-name');
+    const pts = COORDS[name] || [];
+    const c = pts[0];
+    return { pts, el, name, sub:q('.listing-sub'), cat:q('.tag-cat'), blurb:q('.listing-blurb'),
+      verified:el.classList.contains('verified'), cats:el.dataset.category||'', levels:el.dataset.level||'', lat:c?c[0]:null, lng:c?c[1]:null };
+  }); };
+  const where = e => e.sub ? e.sub.replace(/\s*·\s*/g, ', ') : '';
+  const describe = e => e.name + ' (' + [e.cat.replace(/\s*·\s*/g, ', '), where(e)].filter(Boolean).join(', ') + ')';
+  const verifiedNote = e => e.verified
+    ? (e.blurb ? e.blurb.split(/(?<=\.)\s/)[0] + ' ' : '') + 'It has the CAIRO mark, so the team has trained there and stands behind it.'
+    : "It's listed but not verified yet, so the CAIRO team hasn't personally assessed it.";
+
+  function showInDirectory(term, e){
+    panel.classList.remove('open'); btn.setAttribute('aria-expanded','false');
+    const si = document.getElementById('search-input');
+    si.value = term; si.dispatchEvent(new Event('input', {bubbles:true}));
+    const target = e ? e.el : document.getElementById('directory');
+    (target || document.getElementById('directory')).scrollIntoView({behavior:'smooth', block:'start'});
+    if(e && e.verified && !e.el.classList.contains('open')) e.el.querySelector('.listing-header')?.click();
+  }
+  const showAct = e => ({label:'Show ' + (e.name.length > 22 ? e.name.split(' ').slice(0,2).join(' ') : e.name), run:() => showInDirectory(e.name.toLowerCase(), e)});
+  const getListedAct = {label:'Go to Get Listed', run:() => { panel.classList.remove('open'); document.getElementById('get-listed').scrollIntoView({behavior:'smooth'}); }};
+  function reply(text, actions){
+    const wrap = document.createElement('div');
+    text.split('\n').forEach((line,i) => { if(i) wrap.appendChild(document.createElement('br')); wrap.appendChild(document.createTextNode(line)); });
+    if(actions && actions.length){
+      const row = document.createElement('div'); row.className = 'cm-actions';
+      actions.forEach(a => { const b = document.createElement('button'); b.type = 'button'; b.className = 'cm-act'; b.textContent = a.label; b.addEventListener('click', a.run); row.appendChild(b); });
+      wrap.appendChild(row);
+    }
+    addMsg(wrap, 'cairo');
+  }
+
+  async function locate(raw, q){
+    const full = raw.match(PC_FULL), out = raw.match(PC_OUT);
+    if(full || out){
+      const code = full ? (full[1] + ' ' + full[2]).toUpperCase() : out[1].toUpperCase();
+      const district = (full ? full[1] : out[1]).toUpperCase();
+      const fallback = () => DISTRICTS[district] ? {label:code, lat:TOWNS[DISTRICTS[district]][0], lng:TOWNS[DISTRICTS[district]][1]} : null;
+      try {
+        const url = full ? 'https://api.postcodes.io/postcodes/' + encodeURIComponent(code) : 'https://api.postcodes.io/outcodes/' + encodeURIComponent(code);
+        const r = await fetch(url); const j = await r.json();
+        if(j && j.result && j.result.latitude) return {label:code, lat:j.result.latitude, lng:j.result.longitude};
+        if(r.status !== 404 && fallback()) return fallback();
+        return {error:"I couldn't find the postcode " + code + '. Check it and try again, or give me a town instead.'};
+      } catch(err){ if(fallback()) return fallback(); return {error:"I couldn't look up " + code + " just now. Try a town name instead, like St Albans or Hertford."}; }
+    }
+    if(/\bnear me\b|\bnearby\b|\bclosest to me\b|\bmy location\b|\baround me\b/.test(q)){
+      if(!navigator.geolocation) return {error:"Your browser won't share your location. Give me a postcode or town instead."};
+      return new Promise(res => navigator.geolocation.getCurrentPosition(
+        p => res({label:'you', lat:p.coords.latitude, lng:p.coords.longitude}),
+        () => res({error:"I couldn't get your location. Give me a postcode or town instead."}), {timeout:8000, maximumAge:600000}));
+    }
+    const t = TOWN_KEYS.find(k => (' ' + q + ' ').includes(' ' + k + ' '));
+    if(t) return {label:title(t === 'wgc' ? 'welwyn garden city' : t), lat:TOWNS[t][0], lng:TOWNS[t][1], town:t};
+    return null;
+  }
+
+  async function answer(raw){
+    const q = norm(raw);
+    if(!q) return;
+    const words = q.split(' ');
+    const all = entries();
+    const disc = DISC.find(d => d.words.some(w => words.includes(w)));
+    const level = LEVEL.find(l => l.words.some(w => words.includes(w)));
+    const wantV = VWORDS.some(w => words.includes(w));
+    const loc = await locate(raw, q);
+    if(loc && loc.error) return reply(loc.error);
+    const locWords = loc && loc.town ? loc.town.split(' ') : [];
+    const DW = new Set(DISC.flatMap(d => d.words).concat(LEVEL.flatMap(l => l.words), VWORDS));
+    const toks = words.filter(w => !STOP.has(w) && w.length > 1);
+    const nameToks = toks.filter(t => !DW.has(t) && !locWords.includes(t) && !(TOWNS[t]) && !/\d/.test(t));
+
+    if(/^(hi|hey|hello|yo|hiya|alright|morning|afternoon|evening)\b/.test(q) && toks.length <= 1)
+      return reply("Hi. Ask me things like “Muay Thai near AL1”, “verified gyms near me”, “boxing in Hertford” or just a gym's name.");
+    if(/\b(help|how does|what can you)\b/.test(q))
+      return reply("I search the CAIRO Says directory. Give me a gym or coach name, a postcode or town, “near me”, a discipline (boxing, Muay Thai, PT, private or commercial gyms), a level (beginner or competitive), or ask for verified places only.");
+    if(/\bwhat (does|is) (verified|recognised|the mark)|\bwhat.*mean/.test(q))
+      return reply("Verified means someone from the CAIRO team, or a trusted expert in our network, has trained there in person, assessed the coaching and stands behind it. Nobody pays for it.");
+
+    // 1. a specific gym or coach by name
+    if(nameToks.length){
+      const nameScore = e => {
+        const n = norm(e.name), nq = nameToks.join(' ');
+        if(n === nq || (nq.length > 3 && n.includes(nq))) return 10;
+        return nameToks.filter(t => t.length > 2 && n.split(' ').some(w => w.startsWith(t) || (t.length > 4 && t.startsWith(w) && w.length > 3))).length * 3;
+      };
+      const byName = all.map(e => [nameScore(e), e]).filter(x => x[0] >= 3).sort((a,b) => b[0]-a[0] || (b[1].verified - a[1].verified));
+      if(byName.length){
+        const seen = new Set();
+        const same = byName.filter(x => x[0] === byName[0][0]).map(x => x[1]).filter(e => !seen.has(e.name) && seen.add(e.name));
+        if(same.length === 1){
+          const e = same[0];
+          const d = loc && e.pts.length ? ' It’s about ' + Math.max(1, Math.round(Math.min(...e.pts.map(p => miles(loc.lat,loc.lng,p[0],p[1]))))) + ' miles from ' + loc.label + '.' : '';
+          return reply(describe(e) + '. ' + verifiedNote(e) + d, [{label:'Show it in the directory', run:() => showInDirectory(e.name.toLowerCase(), e)}]);
+        }
+        if(same.length > 3) return reply(same.length + ' matches: ' + same.map(e => e.name + ' (' + where(e) + ')').join('; ') + '.', [{label:'Show all ' + same.length, run:() => showInDirectory(nameToks.join(' '), null)}]);
+        return reply(same.length + ' matches: ' + same.map(describe).join('; ') + '.', same.map(showAct));
+      }
+    }
+
+    // 2. filter by discipline, level and verified
+    let hits = all;
+    if(disc) hits = hits.filter(e => e.cats.includes(disc.key));
+    if(level) hits = hits.filter(e => e.levels.includes(level.key));
+    const what = n => [wantV ? 'verified' : '', level ? (level.key === 'pro' ? 'competitive' : 'beginner-friendly') : '', disc ? (n === 1 ? disc.one : disc.label) : (n === 1 ? 'place' : 'places')].filter(Boolean).join(' ');
+
+    // 3. near a place: nearest first, with distances
+    if(loc){
+      const ranked = hits.filter(e => e.pts.length).map(e => ({e, d:Math.min(...e.pts.map(p => miles(loc.lat,loc.lng,p[0],p[1])))})).sort((a,b) => a.d - b.d);
+      const seen = new Set(); const uniq = ranked.filter(x => !seen.has(x.e.name) && seen.add(x.e.name));
+      const near = uniq.filter(x => x.d <= 10);
+      const fmt = x => x.e.name + (x.e.verified ? ' (verified)' : '') + ', ' + (x.d < 1 ? 'under a mile' : Math.round(x.d) + ' mi');
+      const from = loc.label === 'you' ? 'you' : loc.label;
+      if(wantV){
+        const v = uniq.filter(x => x.e.verified);
+        if(!v.length) return reply('There are no verified ' + what(2).replace('verified ','') + ' on the list yet.' + (near.length ? ' Listed but not yet assessed near ' + from + ': ' + near.slice(0,4).map(fmt).join('; ') + '.' : ''), [getListedAct]);
+        const close = v.filter(x => x.d <= 10);
+        if(close.length) return reply('Verified near ' + from + ': ' + close.slice(0,5).map(fmt).join('; ') + '.', close.slice(0,2).map(x => showAct(x.e)));
+        return reply('Nothing verified within 10 miles of ' + from + ' yet. The nearest verified option is ' + fmt(v[0]) + '.' + (near.length ? ' Listed but not yet assessed nearer to you: ' + near.slice(0,3).map(fmt).join('; ') + '.' : ''), [showAct(v[0].e)]);
+      }
+      if(!near.length){
+        if(!uniq.length) return reply('There are no ' + what(2) + ' on the list yet.', [getListedAct]);
+        return reply('Nothing within 10 miles of ' + from + ' yet. The closest ' + what(1) + ' is ' + fmt(uniq[0]) + '.', [showAct(uniq[0].e)]);
+      }
+      const v = near.filter(x => x.e.verified).length;
+      return reply(near.length + ' ' + what(near.length) + ' within 10 miles of ' + from + (v ? ', ' + v + ' verified' : ', none verified yet') + '. Nearest first: ' + near.slice(0,5).map(fmt).join('; ') + (near.length > 5 ? ', and ' + (near.length - 5) + ' more.' : '.'),
+        near.slice(0,2).map(x => showAct(x.e)));
+    }
+
+    // 4. a town the gazetteer doesn't know, matched against listing locations
+    const townToks = toks.filter(t => !DW.has(t) && all.some(e => norm(e.sub).split(' ').includes(t)));
+    if(townToks.length){
+      const th = hits.filter(e => townToks.every(t => norm(e.sub).split(' ').includes(t)));
+      if(th.length) { hits = th; }
+    }
+    if(wantV) hits = hits.filter(e => e.verified);
+    if(disc || level || wantV || townToks.length){
+      if(!hits.length) return reply('There are no ' + what(2) + ' on the list yet.' + (wantV ? ' Only places the team has trained at in person get verified, so the list grows slowly.' : ''), [getListedAct]);
+      if(hits.length === 1){ const e = hits[0]; return reply('One match: ' + describe(e) + '. ' + verifiedNote(e), [{label:'Show it in the directory', run:() => showInDirectory(e.name.toLowerCase(), e)}]); }
+      hits.sort((a,b) => b.verified - a.verified);
+      const v = hits.filter(e => e.verified).length;
+      const text = hits.length + ' ' + what(hits.length) + ' on the list' + (wantV ? '' : v ? ', ' + v + ' verified' : ', none verified yet') + ': ' +
+        hits.slice(0,5).map(e => e.name + (e.verified && !wantV ? ' (verified)' : '') + ', ' + where(e)).join('; ') + (hits.length > 5 ? ', and ' + (hits.length - 5) + ' more.' : '.') +
+        (disc || wantV ? '' : '') + '\nGive me a postcode or town and I’ll sort them by distance.';
+      const acts = disc ? [{label:'Show all ' + disc.label, run:() => { document.querySelector('.filter-btn[data-filter="'+disc.key+'"]')?.click(); showInDirectory('', null); }}] : [];
+      return reply(text, acts);
+    }
+    return reply("I can't find “" + raw.trim() + "” in the directory. Try a gym's name, a postcode or town, “near me”, or a discipline like boxing or Muay Thai. If it's somewhere you rate, the Get Listed form sends it to the team.", [getListedAct]);
+  }
+
+  let busy = false;
+  async function handleSend(){
     const val = input.value.trim();
-    if(!val) return;
+    if(!val || busy) return;
     addMsg(val, 'user');
     input.value = '';
-    step++;
-
-    const replies = [
-      "Got it, noted. We'll look into it and add it to the list if it checks out.",
-      "Thanks for flagging that. The CAIRO team reviews every request personally. We'll be in touch if we visit.",
-      "Appreciate it. Honest recommendations only — we'll check it out.",
-    ];
-    const r = replies[(step-1) % replies.length];
-    showTyping(() => addMsg(r, 'cairo'), 1200);
+    busy = true;
+    const t = document.createElement('div');
+    t.className = 'cm cm-cairo cm-typing';
+    t.innerHTML = '<div class="cm-bubble"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>';
+    messages.appendChild(t); messages.scrollTop = messages.scrollHeight;
+    const started = Date.now();
+    try { await answer(val); } catch(err){ reply("Something went wrong there. Try asking another way."); }
+    finally {
+      const late = messages.lastElementChild; // the reply, appended after the typing dots
+      t.remove(); busy = false;
+      if(late) late.style.animation = '';
+    }
   }
 
   send.addEventListener('click', handleSend);
@@ -1163,6 +1347,10 @@ button,input,select,textarea{font-family:inherit;}
 .nav-logo,.ft-brand .ft-word img{height:24px !important;width:auto;display:block;}
 .nav-wordmark,.ft-brand .ft-word .says{display:block;font-size:calc(23.5px / .87);line-height:24px;height:24px;margin-left:.3em;}
 .ft-brand .ft-word .ident{height:30px;width:auto;margin-right:12px;}
+
+.cm-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+.cm-act{background:var(--y);color:var(--black2);border:0;border-radius:999px;font:700 12px/1 var(--font-b);padding:9px 12px;cursor:pointer;}
+.cm-act:hover{background:var(--y2);}
 </style>
 
 <button class="chat-btn" id="chat-btn" aria-label="Chat: ask about a place" aria-expanded="false">
@@ -1176,7 +1364,7 @@ button,input,select,textarea{font-family:inherit;}
       <div class="chat-avatar"><svg aria-hidden="true" viewBox="720 280 490 520" width="16" height="17"><g stroke-linecap="round" stroke-width="44" stroke="#f69f00"><path d="M746 499v84M819 444v193M892 374v332M1039 374v332M1113 444v193M1186 499v84"/><path stroke="#fff8ec" d="M965 297v487"/></g></svg></div>
       <div class="chat-head-text">
         <div class="chat-head-name">CAIRO Says</div>
-        <div class="chat-head-status">Can't find somewhere? Let us know ↓</div>
+        <div class="chat-head-status">Ask about a gym, town or discipline</div>
       </div>
     </div>
     <button class="chat-close-btn" id="chat-close" aria-label="Close">✕</button>
