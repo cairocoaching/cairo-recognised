@@ -6,6 +6,8 @@
 <title>CAIRO Says | Gyms & Trainers Directory</title>
 <meta name="description" content="CAIRO Says — your trusted friend in the fitness industry. Personally tried and tested gyms and trainers, verified by the CAIRO team.">
 <link rel="icon" type="image/svg+xml" href="img/ident.svg">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<script defer src="vendor/leaflet/leaflet.js"></script>
 <style>
 @font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Manrope;src:url(fonts/manrope-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
@@ -308,7 +310,7 @@ footer{background:var(--black2);border-top:2px solid var(--y);padding:40px 40px 
 <!-- NAV -->
 <nav>
   <div class="nav-brand">
-    <svg aria-hidden="true" class="ident" xmlns="http://www.w3.org/2000/svg" viewBox="470 180 990 800"><path fill="#f69f00" d="M755 193h420a275 275 0 0 1 275 275v145a275 275 0 0 1-275 275H825l-160 75-53-115A275 275 0 0 1 483 613V468a275 275 0 0 1 272-275z"/><g stroke-linecap="round" stroke-width="38" stroke="#141414"><path d="M746 499v84M819 444v193M892 374v332M1039 374v332M1113 444v193M1186 499v84"/><path stroke="#fff8ec" d="M965 297v487"/></g></svg>
+    <svg aria-hidden="true" class="ident" xmlns="http://www.w3.org/2000/svg" viewBox="470 180 990 800"><path fill="#f69f00" d="M755 193h420a275 275 0 0 1 275 275v145a275 275 0 0 1-275 275H825l-160 75-53-115A275 275 0 0 1 483 613V468a275 275 0 0 1 272-275z"/><g stroke-linecap="round" stroke-width="38" stroke="#141414"><path class="vb vb1" d="M746 499v84"/><path class="vb vb2" d="M819 444v193"/><path class="vb vb3" d="M892 374v332"/><path class="vb vb4" stroke="#fff8ec" d="M965 297v487"/><path class="vb vb5" d="M1039 374v332"/><path class="vb vb6" d="M1113 444v193"/><path class="vb vb7" d="M1186 499v84"/></g></svg>
     <img class="nav-logo" src="https://www.cairocoaching.com/img/logo.png" alt="CAIRO" width="92" height="24">
     <span class="nav-wordmark">Says</span>
   </div>
@@ -341,15 +343,10 @@ footer{background:var(--black2);border-top:2px solid var(--y);padding:40px 40px 
       <!-- Search -->
       <div class="search-wrap">
         <input type="text" class="search-input" id="search-input" placeholder="Search by name, location or discipline…" autocomplete="off">
-        <span class="search-icon">⌕</span>
+        <button type="button" class="search-icon" id="search-go" aria-label="Show results">⌕</button>
       </div>
     </div>
 
-    <div>
-      <div class="about-box" style="margin-top:2px;">
-        <p><strong>What does Verified mean?</strong> The 🤍 mark means the CAIRO team, or a trusted expert in our network, has personally trained there, assessed the coaching, and stands behind it. Not paid for. Not sponsored. Just honest.</p>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -379,14 +376,19 @@ footer{background:var(--black2);border-top:2px solid var(--y);padding:40px 40px 
 <!-- DIRECTORY -->
 <section class="dir">
   <div class="dir-inner">
-    <div class="dir-meta">
-      <p class="dir-count"><span id="visible-count">41</span> listings</p>
-      <div class="view-toggle">
-        <button class="view-btn active" id="btn-list">&#9776; List</button>
-        <button class="view-btn" id="btn-map">&#9679; Map</button>
+    <div class="v-banner">
+      <svg aria-hidden="true" class="ident v-ident" xmlns="http://www.w3.org/2000/svg" viewBox="470 180 990 800"><path fill="#f69f00" d="M755 193h420a275 275 0 0 1 275 275v145a275 275 0 0 1-275 275H825l-160 75-53-115A275 275 0 0 1 483 613V468a275 275 0 0 1 272-275z"/><g stroke-linecap="round" stroke-width="38" stroke="#141414"><path class="vb vb1" d="M746 499v84"/><path class="vb vb2" d="M819 444v193"/><path class="vb vb3" d="M892 374v332"/><path class="vb vb4" stroke="#fff8ec" d="M965 297v487"/><path class="vb vb5" d="M1039 374v332"/><path class="vb vb6" d="M1113 444v193"/><path class="vb vb7" d="M1186 499v84"/></g></svg>
+      <div class="v-banner-copy">
+        <h2 class="v-banner-h">What does Verified mean?</h2>
+        <p>A Verified badge means the CAIRO team, or a trusted expert in our network, has personally trained there, assessed the coaching and stands behind it. It isn't paid for or sponsored, it's just honest.</p>
       </div>
+      <button type="button" class="v-banner-btn" id="btn-verified" aria-pressed="false">Show verified only</button>
     </div>
-    <div class="map-view" id="map-view"><div id="listing-map"></div></div>
+    <div class="dir-meta" id="results">
+      <p class="dir-count"><span id="visible-count">41</span> <span id="count-word">listings</span><span id="count-term"></span> <button type="button" class="count-clear" id="count-clear" hidden>Clear search</button></p>
+      <button type="button" class="map-btn" id="btn-map" aria-expanded="true">Hide map</button>
+    </div>
+    <div class="map-view show" id="map-view"><div id="listing-map" role="region" aria-label="Map of listed gyms and trainers"></div></div>
     <div class="dir-grid" id="dir-grid">
 
       <!-- ── VERIFIED: CAIRO Coaching ────────────────────── -->
@@ -648,15 +650,16 @@ footer{background:var(--black2);border-top:2px solid var(--y);padding:40px 40px 
 </section>
 
 <!-- GET LISTED -->
-<section class="get-listed" id="get-listed">
+<section class="get-listed gl-closed" id="get-listed">
   <div class="gl-head">
     <img class="hero-bg" src="img/ready.webp" alt="">
     <div class="gl-head-inner">
       <h2 class="gl-h">Want the 🤍 mark?</h2>
       <p class="gl-p">CAIRO Says verification isn't something you pay for. A member of the CAIRO team, or a trusted expert in the network, needs to have trained with you personally. If you think you're ready, tell us about yourself.</p>
+      <button type="button" class="gl-open" id="gl-open" aria-expanded="false" aria-controls="gl-body">Apply to get listed <span class="gl-chev" aria-hidden="true"></span></button>
     </div>
   </div>
-  <div class="gl-inner">
+  <div class="gl-inner" id="gl-body">
     <div>
 
       <div class="gl-criteria">
@@ -716,7 +719,7 @@ footer{background:var(--black2);border-top:2px solid var(--y);padding:40px 40px 
 <footer>
   <div class="ft-inner">
     <div class="ft-brand">
-      <div class="ft-word"><svg aria-hidden="true" class="ident" xmlns="http://www.w3.org/2000/svg" viewBox="470 180 990 800"><path fill="#f69f00" d="M755 193h420a275 275 0 0 1 275 275v145a275 275 0 0 1-275 275H825l-160 75-53-115A275 275 0 0 1 483 613V468a275 275 0 0 1 272-275z"/><g stroke-linecap="round" stroke-width="38" stroke="#141414"><path d="M746 499v84M819 444v193M892 374v332M1039 374v332M1113 444v193M1186 499v84"/><path stroke="#fff8ec" d="M965 297v487"/></g></svg><img src="https://www.cairocoaching.com/img/logo.png" alt="CAIRO" width="92" height="24" style="height:24px;width:auto"><span class="says">Says</span></div>
+      <div class="ft-word"><svg aria-hidden="true" class="ident" xmlns="http://www.w3.org/2000/svg" viewBox="470 180 990 800"><path fill="#f69f00" d="M755 193h420a275 275 0 0 1 275 275v145a275 275 0 0 1-275 275H825l-160 75-53-115A275 275 0 0 1 483 613V468a275 275 0 0 1 272-275z"/><g stroke-linecap="round" stroke-width="38" stroke="#141414"><path class="vb vb1" d="M746 499v84"/><path class="vb vb2" d="M819 444v193"/><path class="vb vb3" d="M892 374v332"/><path class="vb vb4" stroke="#fff8ec" d="M965 297v487"/><path class="vb vb5" d="M1039 374v332"/><path class="vb vb6" d="M1113 444v193"/><path class="vb vb7" d="M1186 499v84"/></g></svg><img src="https://www.cairocoaching.com/img/logo.png" alt="CAIRO" width="92" height="24" style="height:24px;width:auto"><span class="says">Says</span></div>
       <div class="ft-tag">Gyms &amp; Trainers Directory</div>
     </div>
     <div class="ft-links">
@@ -742,6 +745,7 @@ if(ham && mob){
 let activeFilter = 'all';
 let activeLevels = new Set(['beginner','intermediate','pro']);
 let searchTerm = '';
+let verifiedOnly = false;
 
 function applyFilters(){
   const listings = [...document.querySelectorAll('.listing')];
@@ -753,13 +757,26 @@ function applyFilters(){
     const catMatch = activeFilter === 'all' || cat.includes(activeFilter);
     const lvlMatch = [...activeLevels].some(lv => lvl.includes(lv));
     const searchMatch = !searchTerm || name.includes(searchTerm);
-    const show = catMatch && lvlMatch && searchMatch;
+    const vMatch = !verifiedOnly || l.classList.contains('verified');
+    const show = catMatch && lvlMatch && searchMatch && vMatch;
     l.style.display = show ? '' : 'none';
     if(show) n++;
   });
   document.getElementById('visible-count').textContent = n;
+  document.getElementById('count-word').textContent = (verifiedOnly ? 'verified ' : '') + (n === 1 ? 'listing' : 'listings');
+  document.getElementById('count-term').textContent = searchTerm ? ' for \u201c' + document.getElementById('search-input').value.trim() + '\u201d' : '';
+  document.getElementById('count-clear').hidden = !searchTerm;
   document.getElementById('dir-empty').classList.toggle('show', n === 0);
+  if(window.syncMap) window.syncMap();
 }
+
+document.getElementById('btn-verified').addEventListener('click', e => {
+  verifiedOnly = !verifiedOnly;
+  e.currentTarget.setAttribute('aria-pressed', verifiedOnly);
+  e.currentTarget.textContent = verifiedOnly ? 'Show everyone' : 'Show verified only';
+  applyFilters();
+  scrollToResults(true);
+});
 
 // Category filter
 document.querySelectorAll('.filter-btn').forEach(btn => {
@@ -782,11 +799,24 @@ document.querySelectorAll('.level-btn').forEach(btn => {
   });
 });
 
-// Search
-document.getElementById('search-input').addEventListener('input', e => {
+// Search: results sit below the hero, so take people to them
+function scrollToResults(force){
+  const r = document.getElementById('results');
+  const top = r.getBoundingClientRect().top;
+  if(force || top > window.innerHeight * 0.6 || top < 0) r.scrollIntoView({behavior:'smooth', block:'start'});
+}
+let searchTimer = null, searchJumped = false;
+const searchInput = document.getElementById('search-input');
+searchInput.addEventListener('input', e => {
   searchTerm = e.target.value.toLowerCase().trim();
   applyFilters();
+  clearTimeout(searchTimer);
+  if(!searchTerm){ searchJumped = false; return; }
+  if(!searchJumped && searchTerm.length >= 2) searchTimer = setTimeout(() => { searchJumped = true; scrollToResults(); }, 900);
 });
+searchInput.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); clearTimeout(searchTimer); searchJumped = true; searchInput.blur(); scrollToResults(true); } });
+document.getElementById('search-go').addEventListener('click', () => { clearTimeout(searchTimer); searchJumped = true; scrollToResults(true); });
+document.getElementById('count-clear').addEventListener('click', () => { searchInput.value = ''; searchTerm = ''; searchJumped = false; applyFilters(); });
 
 // Accordion — verified only
 document.querySelectorAll('.listing.verified .listing-header').forEach(header => {
@@ -801,7 +831,8 @@ document.querySelectorAll('.listing.verified .listing-header').forEach(header =>
 
 // ── MAP / LIST TOGGLE ─────────────────────────────────────────
 const listingsData = [
-  {n:'CAIRO Coaching',sub:'Kings Langley · Hoddesdon',cat:'Boxing · Muay Thai · Private Gym',verified:true,lat:51.7186,lng:-0.4524},
+  {n:'CAIRO Coaching',sub:'Kings Langley',cat:'Boxing · Muay Thai · Private Gym',verified:true,lat:51.7186,lng:-0.4524},
+  {n:'CAIRO Coaching',sub:'Hoddesdon',cat:'Boxing · Muay Thai · Private Gym',verified:true,lat:51.7606,lng:-0.0100},
   {n:'PureGym Hatfield',sub:'Hatfield Galleria',cat:'Commercial Gym',verified:false,lat:51.7632,lng:-0.2280},
   {n:'PureGym Stevenage',sub:'Stevenage',cat:'Commercial Gym',verified:false,lat:51.9020,lng:-0.2020},
   {n:'PureGym St Albans',sub:'St Albans',cat:'Commercial Gym',verified:false,lat:51.7504,lng:-0.3360},
@@ -845,57 +876,59 @@ const listingsData = [
 ];
 
 let mapInstance = null;
-let leafletLoaded = false;
-
-function loadLeafletThen(cb){
-  if(leafletLoaded){ cb(); return; }
-  const css = document.createElement('link');
-  css.rel='stylesheet';
-  css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
-  document.head.appendChild(css);
-  const js = document.createElement('script');
-  js.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
-  js.onload=()=>{ leafletLoaded=true; cb(); };
-  document.head.appendChild(js);
-}
+const markers = [];
+const norm = t => (t || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
 function buildMap(){
-  if(mapInstance) return;
-  mapInstance = L.map('listing-map',{zoomControl:true}).setView([51.78,-0.28],10);
+  if(mapInstance || !window.L) return;
+  mapInstance = L.map('listing-map',{zoomControl:true, scrollWheelZoom:false}).setView([51.78,-0.28],10);
   L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{
     attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>',
     maxZoom:18
   }).addTo(mapInstance);
 
-  const verifiedIcon = L.divIcon({className:'',html:'<div style="width:14px;height:14px;background:#f69f00;border:2px solid #120f0b;border-radius:50%;box-shadow:0 0 0 3px rgba(246,159,0,.4);"></div>',iconSize:[14,14],iconAnchor:[7,7]});
-  const unverifiedIcon = L.divIcon({className:'',html:'<div style="width:9px;height:9px;background:#3a342c;border:1px solid #574f42;border-radius:50%;"></div>',iconSize:[9,9],iconAnchor:[4,4]});
+  const verifiedIcon = L.divIcon({className:'',html:'<div style="width:16px;height:16px;background:#f69f00;border:2px solid #120f0b;border-radius:50%;box-shadow:0 0 0 3px rgba(246,159,0,.4);"></div>',iconSize:[16,16],iconAnchor:[8,8]});
+  const unverifiedIcon = L.divIcon({className:'',html:'<div style="width:10px;height:10px;background:#8a7f6e;border:1px solid #120f0b;border-radius:50%;"></div>',iconSize:[10,10],iconAnchor:[5,5]});
+  const cards = [...document.querySelectorAll('.listing')];
 
   listingsData.forEach(l => {
-    const icon = l.verified ? verifiedIcon : unverifiedIcon;
-    const badge = l.verified ? '<span class="map-popup-badge v">🤍 Verified</span>' : '<span class="map-popup-badge u">Unverified</span>';
-    L.marker([l.lat,l.lng],{icon})
-      .addTo(mapInstance)
-      .bindPopup('<div class="map-popup-name">'+l.n+'</div><div class="map-popup-sub">'+l.sub+'</div>'+badge);
+    const el = cards.find(c => { const cn = norm(c.querySelector('.listing-name')?.textContent); return cn === norm(l.n) || cn.startsWith(norm(l.n) + ' '); });
+    const wrap = document.createElement('div');
+    wrap.innerHTML = '<div class="map-popup-name"></div><div class="map-popup-sub"></div>' + (l.verified ? '<span class="map-popup-badge v">Verified</span>' : '<span class="map-popup-badge u">Not yet verified</span>');
+    wrap.children[0].textContent = l.n; wrap.children[1].textContent = l.sub;
+    if(el){
+      const go = document.createElement('button'); go.type = 'button'; go.className = 'map-popup-go'; go.textContent = 'See listing';
+      go.addEventListener('click', () => { mapInstance.closePopup(); el.scrollIntoView({behavior:'smooth', block:'center'}); if(el.classList.contains('verified') && !el.classList.contains('open')) el.querySelector('.listing-header').click(); });
+      wrap.appendChild(go);
+    }
+    const m = L.marker([l.lat,l.lng],{icon: l.verified ? verifiedIcon : unverifiedIcon, zIndexOffset: l.verified ? 500 : 0}).bindPopup(wrap);
+    markers.push({m, el});
   });
+  syncMap();
 }
 
-document.getElementById('btn-list').addEventListener('click',()=>{
-  document.getElementById('btn-list').classList.add('active');
-  document.getElementById('btn-map').classList.remove('active');
-  document.getElementById('map-view').classList.remove('show');
-  document.getElementById('dir-grid').style.display='';
-});
-
-document.getElementById('btn-map').addEventListener('click',()=>{
-  document.getElementById('btn-map').classList.add('active');
-  document.getElementById('btn-list').classList.remove('active');
-  document.getElementById('dir-grid').style.display='none';
-  document.getElementById('map-view').classList.add('show');
-  loadLeafletThen(()=>{
-    buildMap();
-    setTimeout(()=>mapInstance.invalidateSize(),150);
+let fitTimer = null;
+window.syncMap = function(){
+  if(!mapInstance) return;
+  const shown = [];
+  markers.forEach(({m, el}) => {
+    const on = !el || el.style.display !== 'none';
+    if(on){ m.addTo(mapInstance); shown.push(m.getLatLng()); } else m.remove();
   });
+  clearTimeout(fitTimer);
+  fitTimer = setTimeout(() => {
+    if(shown.length) mapInstance.fitBounds(L.latLngBounds(shown).pad(0.15), {maxZoom:12, animate:true});
+  }, 250);
+};
+
+const mapView = document.getElementById('map-view');
+document.getElementById('btn-map').addEventListener('click', e => {
+  const open = mapView.classList.toggle('show');
+  e.currentTarget.textContent = open ? 'Hide map' : 'Show map';
+  e.currentTarget.setAttribute('aria-expanded', open);
+  if(open && mapInstance) setTimeout(() => mapInstance.invalidateSize(), 50);
 });
+if(window.L) buildMap(); else window.addEventListener('load', buildMap);
 
 // ── CHAT WIDGET + QUIZ (deferred so HTML exists) ─────────────
 window.addEventListener('load', function(){
@@ -970,7 +1003,7 @@ window.addEventListener('load', function(){
   const PC_OUT = /\b((?:al|hp|sg|wd|en|lu|mk|cm|ha|n|nw)\d{1,2}[a-z]?)\b/i;
   const title = t => t.replace(/\b\w/g, c => c.toUpperCase());
   const miles = (a,b,c,d) => { const r=x=>x*Math.PI/180, R=3958.8; const h=Math.sin(r(c-a)/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(r(d-b)/2)**2; return 2*R*Math.asin(Math.sqrt(h)); };
-  const COORDS = {'CAIRO Coaching':[[51.7606,-0.0100]]}; // second CAIRO site: Hoddesdon
+  const COORDS = {};
   try { (typeof listingsData !== 'undefined' ? listingsData : []).forEach(d => { (COORDS[d.n] = COORDS[d.n] || []).push([d.lat, d.lng]); }); } catch(e){}
 
   const entries = () => { return [...document.querySelectorAll('.listing')].map(el => {
@@ -996,7 +1029,7 @@ window.addEventListener('load', function(){
     if(e && e.verified && !e.el.classList.contains('open')) e.el.querySelector('.listing-header')?.click();
   }
   const showAct = e => ({label:'Show ' + (e.name.length > 22 ? e.name.split(' ').slice(0,2).join(' ') : e.name), run:() => showInDirectory(e.name.toLowerCase(), e)});
-  const getListedAct = {label:'Go to Get Listed', run:() => { panel.classList.remove('open'); document.getElementById('get-listed').scrollIntoView({behavior:'smooth'}); }};
+  const getListedAct = {label:'Go to Get Listed', run:() => { panel.classList.remove('open'); if(window.openGetListed) openGetListed(); document.getElementById('get-listed').scrollIntoView({behavior:'smooth'}); }};
   function reply(text, actions){
     const wrap = document.createElement('div');
     text.split('\n').forEach((line,i) => { if(i) wrap.appendChild(document.createElement('br')); wrap.appendChild(document.createTextNode(line)); });
@@ -1383,17 +1416,69 @@ button,input,select,textarea{font-family:inherit;}
 .form-msg.ok{color:var(--text);font-weight:600;}
 .nl-msg{color:var(--black2);font-weight:600;}
 .gl-submit:disabled,.nl-btn:disabled{opacity:.6;cursor:default;}
+
+/* ── Talking ident ─────────────────────────────────────────── */
+.vb{transform-box:fill-box;transform-origin:center;}
+@keyframes talkA{0%,100%{transform:scaleY(1)}25%{transform:scaleY(.4)}50%{transform:scaleY(1.12)}75%{transform:scaleY(.62)}}
+@keyframes talkB{0%,100%{transform:scaleY(.7)}30%{transform:scaleY(1.1)}60%{transform:scaleY(.45)}85%{transform:scaleY(.95)}}
+.talking .vb{animation:talkA .8s ease-in-out infinite;}
+.talking .vb2,.talking .vb5,.talking .vb7{animation-name:talkB;}
+.talking .vb1{animation-delay:-.15s}.talking .vb2{animation-delay:-.4s}.talking .vb3{animation-delay:-.05s}
+.talking .vb4{animation-delay:-.3s;animation-duration:.9s}.talking .vb5{animation-delay:-.55s}.talking .vb6{animation-delay:-.2s}.talking .vb7{animation-delay:-.65s}
+.nav-brand .ident,.chat-btn .bars{transition:transform .3s var(--ease);}
+.nav-brand .ident.talking{transform:rotate(-3deg) scale(1.04);}
+@media (prefers-reduced-motion:reduce){.talking .vb{animation:none}.nav-brand .ident.talking{transform:none}}
+
+/* ── Hero is one column now the side box has moved ───────── */
+.hero-inner{grid-template-columns:1fr;gap:28px;}
+.hero-inner>div{max-width:760px;}
+.search-wrap{max-width:688px;}
+.search-icon{pointer-events:auto;background:none;border:0;cursor:pointer;color:var(--y);font-size:20px;padding:6px;line-height:1;}
+
+/* ── Verified banner above the table ─────────────────────── */
+.v-banner{display:flex;align-items:center;gap:22px;background:#201c17;border:1px solid var(--border);border-left:3px solid var(--y);border-radius:12px;padding:22px 26px;margin:0 0 28px;}
+.v-banner .v-ident{width:52px;height:auto;flex-shrink:0;}
+.v-banner-copy{flex:1;min-width:0;}
+.v-banner-h{font-family:var(--font-d);font-weight:400;text-transform:uppercase;font-size:26px;line-height:1.1;color:var(--text);margin:0 0 6px;letter-spacing:.01em;white-space:nowrap;}
+.v-banner-copy p{font-size:15px;line-height:1.6;color:var(--silver);margin:0;max-width:720px;}
+.v-banner-btn{flex-shrink:0;background:var(--y);color:var(--black);border:0;border-radius:12px;font-family:var(--font-b);font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:14px 18px;cursor:pointer;transition:background .2s;}
+.v-banner-btn:hover{background:var(--y2);}
+.v-banner-btn[aria-pressed="true"]{background:transparent;color:var(--y);box-shadow:inset 0 0 0 1px var(--y);}
+.dir-meta{scroll-margin-top:150px;}
+.count-clear{background:none;border:0;color:var(--y);font:inherit;font-weight:700;cursor:pointer;margin-left:10px;padding:0;text-decoration:underline;text-underline-offset:3px;}
+.map-btn{background:none;border:1px solid var(--border);border-radius:12px;color:var(--silver);font-family:var(--font-b);font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:10px 16px;cursor:pointer;}
+.map-btn:hover{border-color:var(--y);color:var(--y);}
+#listing-map{height:420px;border-radius:12px;border:1px solid var(--border);}
+.map-popup-go{display:block;margin-top:10px;background:var(--y);color:var(--black);border:0;border-radius:8px;font-family:var(--font-b);font-weight:800;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:8px 12px;cursor:pointer;}
+.map-popup-badge{font-family:var(--font-b);font-weight:700;}
+@media(max-width:760px){
+  .v-banner{flex-wrap:wrap;align-items:flex-start;padding:18px;gap:14px;}
+  .v-banner .v-ident{width:40px;}
+  .v-banner-h{font-size:22px;white-space:normal;}
+  .v-banner-copy{flex-basis:calc(100% - 60px);}
+  .v-banner-btn{width:100%;}
+  #listing-map{height:300px;}
+}
+
+/* ── Get Listed opens on click ───────────────────────────── */
+.gl-open{display:inline-flex;align-items:center;gap:12px;margin-top:26px;background:var(--y);color:var(--black);border:0;border-radius:12px;font-family:var(--font-b);font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:16px 22px;cursor:pointer;transition:background .2s;}
+.gl-open:hover{background:var(--y2);}
+.gl-chev{width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform .25s;}
+.gl-open[aria-expanded="true"] .gl-chev{transform:rotate(-135deg) translateY(-2px);}
+.get-listed.gl-closed{padding-bottom:0;}
+.get-listed.gl-closed .gl-head{margin-bottom:0;}
+.get-listed.gl-closed .gl-inner{display:none;}
 </style>
 
 <button class="chat-btn" id="chat-btn" aria-label="Chat: ask about a place" aria-expanded="false">
-  <svg aria-hidden="true" class="bars" viewBox="720 280 490 520"><g stroke-linecap="round" stroke-width="38" stroke="#141414"><path d="M746 499v84M819 444v193M892 374v332M1039 374v332M1113 444v193M1186 499v84"/><path stroke="#fff8ec" d="M965 297v487"/></g></svg>
+  <svg aria-hidden="true" class="bars" viewBox="720 280 490 520"><g stroke-linecap="round" stroke-width="38" stroke="#141414"><path class="vb vb1" d="M746 499v84"/><path class="vb vb2" d="M819 444v193"/><path class="vb vb3" d="M892 374v332"/><path class="vb vb4" stroke="#fff8ec" d="M965 297v487"/><path class="vb vb5" d="M1039 374v332"/><path class="vb vb6" d="M1113 444v193"/><path class="vb vb7" d="M1186 499v84"/></g></svg>
   <span class="chat-badge" id="chat-badge">1</span>
 </button>
 
 <div class="chat-panel" id="chat-panel" role="dialog" aria-label="CAIRO Says feedback chat">
   <div class="chat-head">
     <div class="chat-head-left">
-      <div class="chat-avatar"><svg aria-hidden="true" viewBox="720 280 490 520" width="16" height="17"><g stroke-linecap="round" stroke-width="44" stroke="#f69f00"><path d="M746 499v84M819 444v193M892 374v332M1039 374v332M1113 444v193M1186 499v84"/><path stroke="#fff8ec" d="M965 297v487"/></g></svg></div>
+      <div class="chat-avatar"><svg aria-hidden="true" viewBox="720 280 490 520" width="16" height="17"><g stroke-linecap="round" stroke-width="44" stroke="#f69f00"><path class="vb vb1" d="M746 499v84"/><path class="vb vb2" d="M819 444v193"/><path class="vb vb3" d="M892 374v332"/><path class="vb vb4" stroke="#fff8ec" d="M965 297v487"/><path class="vb vb5" d="M1039 374v332"/><path class="vb vb6" d="M1113 444v193"/><path class="vb vb7" d="M1186 499v84"/></g></svg></div>
       <div class="chat-head-text">
         <div class="chat-head-name">CAIRO Says</div>
         <div class="chat-head-status">Ask about a gym, town or discipline</div>
@@ -1492,6 +1577,43 @@ function wireForm(form, msg, subject, okText, check){
   if(nl) wireForm(nl, document.getElementById('nl-msg'), () => 'New drops sign-up', "You're on the list. We'll email you when a new place gets verified.",
     f => emailOk(f.email) ? '' : 'Please enter a valid email address.');
 }
+</script>
+
+<script>
+// Talking ident: the speech bubble chats in short bursts, and the chat button talks on hover
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const nav = document.querySelector('.nav-brand .ident');
+  const btn = document.querySelector('.chat-btn .bars');
+  const banner = document.querySelector('.v-banner .v-ident');
+  const burst = (el, ms) => { if(!el) return; el.classList.add('talking'); setTimeout(() => el.classList.remove('talking'), ms); };
+  setTimeout(() => burst(nav, 2600), 600);
+  setInterval(() => burst(nav, 1800 + Math.random()*1200), 7000);
+  setTimeout(() => burst(btn, 2000), 3200);
+  setInterval(() => { if(!document.getElementById('chat-panel').classList.contains('open')) burst(btn, 1600); }, 11000);
+  const cb = document.getElementById('chat-btn');
+  cb.addEventListener('mouseenter', () => btn.classList.add('talking'));
+  cb.addEventListener('mouseleave', () => btn.classList.remove('talking'));
+  if(banner && 'IntersectionObserver' in window){
+    new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) burst(banner, 2200); }), {threshold:.6}).observe(banner);
+  }
+  // the chat avatar talks while a reply is being typed
+  const av = document.querySelector('.chat-avatar svg');
+  const msgs = document.getElementById('chat-msgs') || document.querySelector('.chat-panel');
+  if(av && msgs) new MutationObserver(() => av.classList.toggle('talking', !!msgs.querySelector('.cm-typing'))).observe(msgs, {childList:true, subtree:true});
+})();
+</script>
+
+<script>
+// Get Listed stays folded until someone asks for it
+(function(){
+  const sec = document.getElementById('get-listed'), b = document.getElementById('gl-open');
+  const set = open => { sec.classList.toggle('gl-closed', !open); b.setAttribute('aria-expanded', open); b.firstChild.textContent = open ? 'Close the form ' : 'Apply to get listed '; };
+  b.addEventListener('click', () => { const open = sec.classList.contains('gl-closed'); set(open); if(open) setTimeout(() => document.getElementById('gl-name').focus({preventScroll:true}), 50); });
+  window.openGetListed = () => set(true);
+  document.querySelectorAll('a[href="#get-listed"]').forEach(a => a.addEventListener('click', () => set(true)));
+  if(location.hash === '#get-listed') set(true);
+})();
 </script>
 </body>
 </html>
