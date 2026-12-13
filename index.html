@@ -635,10 +635,13 @@ footer{background:var(--black2);border-top:2px solid var(--y);padding:40px 40px 
       <p class="nl-p">When a new location, expert or discipline gets verified, you'll hear about it before anyone else. No spam, just signal.</p>
     </div>
     <div>
-      <div class="nl-form">
-        <input type="email" class="nl-input" placeholder="Your email address" autocomplete="email">
-        <button class="nl-btn">Notify Me</button>
-      </div>
+      <form class="nl-form" id="nl-form" novalidate>
+        <label class="sr" for="nl-email">Email address</label>
+        <input type="email" class="nl-input" id="nl-email" name="email" placeholder="Your email address" autocomplete="email" required>
+        <input type="text" name="_gotcha" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="nl-btn" type="submit">Notify Me</button>
+      </form>
+      <p class="form-msg nl-msg" id="nl-msg" role="status" aria-live="polite"></p>
       <p class="nl-note">Thailand drop · London drop · and more, coming soon.</p>
     </div>
   </div>
@@ -663,24 +666,32 @@ footer{background:var(--black2);border-top:2px solid var(--y);padding:40px 40px 
         <div class="gl-item"><div class="gl-dot"></div><div class="gl-text"><strong>Inclusivity is a priority.</strong> We assess accessibility and welcome that work in progress.</div></div>
       </div>
     </div>
-    <div class="gl-form">
+    <form class="gl-form" id="gl-form" novalidate>
       <div class="gl-form-title">Get Listed</div>
       <p class="gl-form-sub">Send us the details and we'll be in touch. Verification is assessed on our own schedule. We'll reach out if we want to arrange a visit.</p>
       <div class="gl-field">
-        <label class="gl-label">Your name</label>
-        <input type="text" class="gl-input" placeholder="Full name">
+        <label class="gl-label" for="gl-name">Your name</label>
+        <input type="text" class="gl-input" id="gl-name" name="Name" placeholder="Full name" autocomplete="name" required>
       </div>
       <div class="gl-field">
-        <label class="gl-label">Gym / business name</label>
-        <input type="text" class="gl-input" placeholder="Name of your gym or service">
+        <label class="gl-label" for="gl-email">Email</label>
+        <input type="email" class="gl-input" id="gl-email" name="email" placeholder="you@example.com" autocomplete="email" required>
       </div>
       <div class="gl-field">
-        <label class="gl-label">Location</label>
-        <input type="text" class="gl-input" placeholder="Town / postcode">
+        <label class="gl-label" for="gl-phone">Phone (optional)</label>
+        <input type="tel" class="gl-input" id="gl-phone" name="Phone" placeholder="Best number to reach you" autocomplete="tel">
       </div>
       <div class="gl-field">
-        <label class="gl-label">Type</label>
-        <select class="gl-input">
+        <label class="gl-label" for="gl-biz">Gym / business name</label>
+        <input type="text" class="gl-input" id="gl-biz" name="Gym or business" placeholder="Name of your gym or service" required>
+      </div>
+      <div class="gl-field">
+        <label class="gl-label" for="gl-loc">Location</label>
+        <input type="text" class="gl-input" id="gl-loc" name="Location" placeholder="Town / postcode">
+      </div>
+      <div class="gl-field">
+        <label class="gl-label" for="gl-type">Type</label>
+        <select class="gl-input" id="gl-type" name="Type">
           <option value="">Select a category</option>
           <option>Commercial Gym</option>
           <option>Private Gym</option>
@@ -690,12 +701,14 @@ footer{background:var(--black2);border-top:2px solid var(--y);padding:40px 40px 
         </select>
       </div>
       <div class="gl-field">
-        <label class="gl-label">Tell us about yourself</label>
-        <textarea class="gl-input" rows="3" placeholder="What makes you worth the 🤍 mark?"></textarea>
+        <label class="gl-label" for="gl-about">Tell us about yourself</label>
+        <textarea class="gl-input" id="gl-about" name="About" rows="3" placeholder="What makes you worth the 🤍 mark?"></textarea>
       </div>
-      <button class="gl-submit" onclick="this.textContent='Request sent ✓';this.style.opacity='.6';this.disabled=true;">Send Request</button>
+      <input type="text" name="_gotcha" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="gl-submit" type="submit">Send Request</button>
+      <p class="form-msg" id="gl-msg" role="status" aria-live="polite"></p>
       <p class="gl-fine">We review all requests personally. We'll only follow up if we're planning a visit.</p>
-    </div>
+    </form>
   </div>
 </section>
 
@@ -1046,16 +1059,25 @@ window.addEventListener('load', function(){
     if(nameToks.length){
       const nameScore = e => {
         const n = norm(e.name), nq = nameToks.join(' ');
+        if(q.length > 3 && n.includes(q)) return 10;
         if(n === nq || (nq.length > 3 && n.includes(nq))) return 10;
-        return nameToks.filter(t => t.length > 2 && n.split(' ').some(w => w.startsWith(t) || (t.length > 4 && t.startsWith(w) && w.length > 3))).length * 3;
+        const long = nameToks.filter(t => t.length > 2);
+        const hit = long.filter(t => n.split(' ').some(w => w.startsWith(t) || (t.length > 4 && t.startsWith(w) && w.length > 3))).length;
+        return hit * 2 > long.length ? hit * 3 : 0; // most of the words must match
       };
       const byName = all.map(e => [nameScore(e), e]).filter(x => x[0] >= 3).sort((a,b) => b[0]-a[0] || (b[1].verified - a[1].verified));
       if(byName.length){
         const seen = new Set();
-        const same = byName.filter(x => x[0] === byName[0][0]).map(x => x[1]).filter(e => !seen.has(e.name) && seen.add(e.name));
+        let same = byName.filter(x => x[0] === byName[0][0]).map(x => x[1]).filter(e => !seen.has(e.name) && seen.add(e.name));
+        if(loc && same.length > 1){ // a place was named too: prefer the match that is actually there
+          const dist = e => e.pts.length ? Math.min(...e.pts.map(p => miles(loc.lat,loc.lng,p[0],p[1]))) : 99;
+          same.sort((a,b) => dist(a) - dist(b));
+          if(dist(same[0]) < 3 && dist(same[1]) > 5) same = [same[0]];
+        }
         if(same.length === 1){
           const e = same[0];
-          const d = loc && e.pts.length ? ' It’s about ' + Math.max(1, Math.round(Math.min(...e.pts.map(p => miles(loc.lat,loc.lng,p[0],p[1]))))) + ' miles from ' + loc.label + '.' : '';
+          const dm = loc && e.pts.length ? Math.round(Math.min(...e.pts.map(p => miles(loc.lat,loc.lng,p[0],p[1])))) : 0;
+          const d = dm >= 3 ? ' It’s about ' + dm + ' miles from ' + (loc.label === 'you' ? 'you' : loc.label) + '.' : '';
           return reply(describe(e) + '. ' + verifiedNote(e) + d, [{label:'Show it in the directory', run:() => showInDirectory(e.name.toLowerCase(), e)}]);
         }
         if(same.length > 3) return reply(same.length + ' matches: ' + same.map(e => e.name + ' (' + where(e) + ')').join('; ') + '.', [{label:'Show all ' + same.length, run:() => showInDirectory(nameToks.join(' '), null)}]);
@@ -1110,7 +1132,10 @@ window.addEventListener('load', function(){
       const acts = disc ? [{label:'Show all ' + disc.label, run:() => { document.querySelector('.filter-btn[data-filter="'+disc.key+'"]')?.click(); showInDirectory('', null); }}] : [];
       return reply(text, acts);
     }
-    return reply("I can't find “" + raw.trim() + "” in the directory. Try a gym's name, a postcode or town, “near me”, or a discipline like boxing or Muay Thai. If it's somewhere you rate, the Get Listed form sends it to the team.", [getListedAct]);
+    const tell = {label:'Tell the team about it', run:async ev => { const b = ev.currentTarget; b.disabled = true; b.textContent = 'Sending…';
+      try { await sendToCairo('chat suggestion', {Suggestion:raw.trim(), Page:location.href}); b.textContent = 'Sent to the team'; }
+      catch(err){ b.disabled = false; b.textContent = 'Tell the team about it'; reply("That didn't send. You can email hello@cairocoaching.com instead."); } }};
+    return reply("I can't find “" + raw.trim() + "” in the directory. Try a gym's name, a postcode or town, “near me”, or a discipline like boxing or Muay Thai. If it's somewhere you rate, I can pass it to the team.", [tell, getListedAct]);
   }
 
   let busy = false;
@@ -1351,6 +1376,13 @@ button,input,select,textarea{font-family:inherit;}
 .cm-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
 .cm-act{background:var(--y);color:var(--black2);border:0;border-radius:999px;font:700 12px/1 var(--font-b);padding:9px 12px;cursor:pointer;}
 .cm-act:hover{background:var(--y2);}
+
+.sr{position:absolute !important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+.form-msg{font-size:14px;line-height:1.5;margin-top:10px;color:#f0a58a;}
+.form-msg:empty{display:none;}
+.form-msg.ok{color:var(--text);font-weight:600;}
+.nl-msg{color:var(--black2);font-weight:600;}
+.gl-submit:disabled,.nl-btn:disabled{opacity:.6;cursor:default;}
 </style>
 
 <button class="chat-btn" id="chat-btn" aria-label="Chat: ask about a place" aria-expanded="false">
@@ -1422,5 +1454,44 @@ button,input,select,textarea{font-family:inherit;}
     </div>
   </div>
 </div>
+
+<script>
+// ── Forms: emailed through the same Formspree form as cairocoaching.com ──
+const FORM_URL = 'https://formspree.io/f/xgodvyrd';
+async function sendToCairo(subject, fields){
+  const fd = new FormData();
+  fd.append('_subject', 'CAIRO Says: ' + subject);
+  Object.entries(fields).forEach(([k,v]) => { if(v) fd.append(k, v); });
+  const r = await fetch(FORM_URL, {method:'POST', body:fd, headers:{Accept:'application/json'}});
+  if(!r.ok) throw new Error('send failed');
+}
+const FAIL = 'Sorry, that did not send. Please try again, or email hello@cairocoaching.com or call 07440 325637.';
+function wireForm(form, msg, subject, okText, check){
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if(form.querySelector('[name=_gotcha]')?.value) return;
+    const fields = {}; form.querySelectorAll('input,select,textarea').forEach(el => { if(el.name && el.name !== '_gotcha') fields[el.name] = el.value.trim(); });
+    const problem = check(fields);
+    msg.classList.remove('ok');
+    if(problem){ msg.textContent = problem; return; }
+    const btn = form.querySelector('[type=submit]'); const label = btn.textContent;
+    btn.disabled = true; btn.textContent = 'Sending…';
+    try {
+      await sendToCairo(subject(fields), fields);
+      form.querySelectorAll('.gl-field,.nl-input,[type=submit]').forEach(n => n.style.display = 'none');
+      msg.classList.add('ok'); msg.textContent = okText;
+    } catch(err){ btn.disabled = false; btn.textContent = label; msg.textContent = FAIL; }
+  });
+}
+{
+  const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v || '');
+  const gl = document.getElementById('gl-form');
+  if(gl) wireForm(gl, document.getElementById('gl-msg'), f => 'Get Listed request from ' + (f['Gym or business'] || f.Name), 'Thank you. Your request is with the CAIRO team and we will be in touch if we plan a visit.',
+    f => !f.Name ? 'Please add your name.' : !emailOk(f.email) ? 'Please add a valid email so we can reach you.' : !f['Gym or business'] ? 'Please add your gym or business name.' : '');
+  const nl = document.getElementById('nl-form');
+  if(nl) wireForm(nl, document.getElementById('nl-msg'), () => 'New drops sign-up', "You're on the list. We'll email you when a new place gets verified.",
+    f => emailOk(f.email) ? '' : 'Please enter a valid email address.');
+}
+</script>
 </body>
 </html>
