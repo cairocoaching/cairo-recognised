@@ -327,10 +327,10 @@ footer{background:var(--black2);border-top:2px solid var(--y);padding:40px 40px 
 
 <!-- HERO -->
 <section class="hero">
-  <img class="hero-bg" src="img/coach-back.webp" alt="" fetchpriority="high">
+  <img class="hero-bg" src="img/cairo-ball.webp" alt="" fetchpriority="high">
   <div class="hero-inner">
+    <h1 class="hero-h">Your trusted friend in <span>fitness.</span></h1>
     <div>
-      <h1 class="hero-h">Your trusted<br>friend in<br><span>fitness.</span></h1>
       <p class="hero-p">The fitness industry is noisy and full of ego. <strong>CAIRO Says</strong> cuts through it. Every gym and trainer listed here has been personally tried and tested by the CAIRO team, so you get an honest benchmark for what's actually good, not just what's loudest.</p>
       <div class="hero-mission">
         <p>We're that friend: the one who's trained everywhere, knows everyone, and tells you the truth about where to go.</p>
@@ -1142,6 +1142,13 @@ button,input,select,textarea{font-family:inherit;}
 .nav-wordmark,.ft-brand .ft-word{color:#d9d9d9;font-family:var(--font-d);font-weight:400;letter-spacing:.02em;}
 .nav-wordmark{font-size:calc(24px / .87);line-height:.87;margin-left:.3em;}
 .ft-brand .ft-word{font-size:calc(24px / .87);line-height:.87;gap:.3em;align-items:flex-end;}
+
+/* round 5: photo flipped so the subject sits right of the gradient; one-line headline */
+.hero .hero-bg{object-position:85% 12%;}
+.hero::after{background:linear-gradient(90deg,#000 0%,rgba(0,0,0,.85) 35%,rgba(0,0,0,.35) 65%,rgba(0,0,0,.05) 100%);}
+.hero-h{grid-column:1/-1;white-space:nowrap;font-size:clamp(30px,6.2vw,80px);margin-bottom:0;}
+.hero-inner{row-gap:28px;}
+@media(max-width:520px){.hero-h{white-space:normal;}}
 </style>
 
 <button class="chat-btn" id="chat-btn" aria-label="Chat: ask about a place" aria-expanded="false">
