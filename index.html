@@ -307,7 +307,7 @@ footer{background:var(--black2);border-top:2px solid var(--y);padding:40px 40px 
 <!-- NAV -->
 <nav>
   <div class="nav-brand">
-    <img class="nav-logo" src="https://www.cairocoaching.com/img/logo.png" alt="CAIRO" width="84" height="22">
+    <img class="nav-logo" src="https://www.cairocoaching.com/img/logo.png" alt="CAIRO" width="92" height="24">
     <span class="nav-wordmark">Says</span>
   </div>
   <div class="nav-links">
@@ -1135,6 +1135,13 @@ button,input,select,textarea{font-family:inherit;}
 .gl-head .gl-h{white-space:nowrap;font-size:clamp(34px,7vw,72px);}
 @media(max-width:960px){.about-box{display:block;}}
 @media(max-width:420px){.nl-h,.gl-head .gl-h{white-space:normal;}}
+
+/* SAYS follows the CAIRO logo: logo grey, cap height = logo letter height */
+.nav-brand{gap:0;align-items:flex-end;}
+.nav-logo{height:24px;}
+.nav-wordmark,.ft-brand .ft-word{color:#d9d9d9;font-family:var(--font-d);font-weight:400;letter-spacing:.02em;}
+.nav-wordmark{font-size:calc(24px / .87);line-height:.87;margin-left:.3em;}
+.ft-brand .ft-word{font-size:calc(24px / .87);line-height:.87;gap:.3em;align-items:flex-end;}
 </style>
 
 <button class="chat-btn" id="chat-btn" aria-label="Chat: ask about a place" aria-expanded="false">
