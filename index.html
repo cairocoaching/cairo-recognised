@@ -3,33 +3,41 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>CAIRO Recognised | Gyms & Trainers Directory</title>
-<meta name="description" content="CAIRO Recognised — your trusted friend in the fitness industry. Personally tried and tested gyms and trainers, verified by the CAIRO team.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<title>CAIRO Says | Gyms & Trainers Directory</title>
+<meta name="description" content="CAIRO Says — your trusted friend in the fitness industry. Personally tried and tested gyms and trainers, verified by the CAIRO team.">
+<link rel="icon" type="image/svg+xml" href="img/ident.svg">
 <style>
+@font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Manrope;src:url(fonts/manrope-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Manrope;src:url(fonts/manrope-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Manrope;src:url(fonts/manrope-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Manrope;src:url(fonts/manrope-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 html{scroll-behavior:smooth;}
 img{display:block;max-width:100%;}
 a{color:inherit;text-decoration:none;}
 
 :root{
-  --y:#F5D000;
-  --y2:#FFE033;
-  --black:#0A0A0A;
-  --black2:#111;
-  --black3:#181818;
-  --border:rgba(255,255,255,.07);
-  --border-y:rgba(245,208,0,.25);
-  --text:#F0EDE6;
-  --muted:#6B6860;
-  --silver:#A8A49B;
-  --green:#4CAF50;
-  --amber:#F5A623;
-  --red:#E05252;
-  --font-d:'Bebas Neue',sans-serif;
-  --font-b:'DM Sans',sans-serif;
+  /* CAIRO brand tokens (from cairocoaching.com), set for a dark ground */
+  --y:#f69f00;          /* CAIRO orange */
+  --y2:#f0c15a;         /* orange, lighter (hover) */
+  --black:#120f0b;      /* page ground, warm black */
+  --black2:#17140f;     /* CAIRO ink, raised surfaces */
+  --black3:#201c17;     /* deeper surfaces, inputs */
+  --black4:#2a2621;
+  --border:rgba(241,235,223,.09);
+  --border-y:rgba(246,159,0,.32);
+  --text:#f1ebdf;       /* cream text */
+  --cream:#faf6ee;
+  --muted:#9a8f7c;
+  --silver:#cfc6b4;
+  --green:#9bb267;      /* olive: beginner */
+  --amber:#dcc08a;      /* sand: intermediate */
+  --red:#d0643c;        /* rust: advanced */
+  --font-d:'Anton',Impact,sans-serif;
+  --font-b:'Manrope',system-ui,sans-serif;
+  --r:12px;
   --ease:cubic-bezier(.16,1,.3,1);
 }
 
@@ -37,24 +45,24 @@ body{background:var(--black);color:var(--text);font-family:var(--font-b);overflo
 p{text-wrap:pretty;}
 
 /* ── NAV ──────────────────────────────────────────────────── */
-nav{position:fixed;top:0;left:0;right:0;z-index:200;height:56px;background:var(--y);display:flex;align-items:center;justify-content:space-between;padding:0 40px;}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;height:60px;background:var(--black2);box-shadow:0 1px 0 #2e2820;display:flex;align-items:center;justify-content:space-between;padding:0 40px;}
 .nav-brand{display:flex;align-items:center;gap:10px;}
-.nav-heart{font-size:18px;line-height:1;}
-.nav-wordmark{font-family:var(--font-d);font-size:22px;letter-spacing:.04em;color:var(--black);line-height:1;}
-.nav-sub{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(0,0,0,.5);font-weight:500;margin-left:2px;}
+.nav-logo{height:22px;width:auto;}
+.nav-wordmark{font-family:var(--font-d);font-size:20px;letter-spacing:.04em;color:var(--text);line-height:1;}
+.nav-sub{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(0,0,0,.5);font-weight:700;margin-left:2px;}
 .nav-links{display:flex;align-items:center;gap:28px;}
-.nav-link{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(0,0,0,.6);font-weight:500;transition:color .2s;}
-.nav-link:hover{color:var(--black);}
-.nav-cta{background:var(--black);color:var(--y);font-family:var(--font-b);font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:8px 18px;transition:background .2s;}
-.nav-cta:hover{background:#1a1a1a;}
+.nav-link{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#cfc6b4;font-weight:700;transition:color .2s;}
+.nav-link:hover{color:var(--y);}
+.nav-cta{background:var(--y);color:var(--black2);font-family:var(--font-b);font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:11px 18px;border-radius:var(--r);transition:background .2s;}
+.nav-cta:hover{background:var(--y2);}
 .hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:4px;cursor:pointer;}
-.hamburger span{display:block;width:20px;height:1.5px;background:var(--black);transition:transform .3s,opacity .3s;}
+.hamburger span{display:block;width:22px;height:2px;background:var(--text);transition:transform .3s,opacity .3s;}
 .hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
 .hamburger.open span:nth-child(2){opacity:0;}
 .hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
-.mob-menu{display:none;position:fixed;top:56px;left:0;right:0;z-index:199;background:var(--y);padding:8px 24px 24px;flex-direction:column;}
+.mob-menu{display:none;position:fixed;top:60px;left:0;right:0;z-index:199;background:var(--black3);padding:8px 24px 24px;flex-direction:column;}
 .mob-menu.open{display:flex;}
-.mob-menu a{font-size:15px;font-weight:500;color:var(--black);padding:14px 0;border-bottom:1px solid rgba(0,0,0,.1);}
+.mob-menu a{font-size:15px;font-weight:700;color:var(--text);padding:14px 0;border-bottom:1px solid var(--border);}
 .mob-menu a:last-child{border-bottom:none;}
 
 /* ── HERO ─────────────────────────────────────────────────── */
@@ -62,36 +70,36 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:56px;background:var(-
 .hero-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 340px;gap:72px;align-items:start;}
 .hero-eyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--y);margin-bottom:14px;display:flex;align-items:center;gap:10px;}
 .hero-eyebrow::before{content:'';width:20px;height:1.5px;background:var(--y);}
-.hero-h{font-family:var(--font-d);font-size:clamp(48px,6.5vw,88px);line-height:.9;letter-spacing:.02em;color:var(--text);margin-bottom:22px;}
+.hero-h{font-family:var(--font-d);font-size:clamp(46px,6vw,84px);line-height:.95;letter-spacing:.01em;color:var(--text);margin-bottom:22px;}
 .hero-h span{color:var(--y);}
-.hero-p{font-size:15px;font-weight:300;color:var(--silver);line-height:1.85;margin-bottom:28px;max-width:520px;}
+.hero-p{font-size:16px;font-weight:400;color:var(--silver);line-height:1.85;margin-bottom:28px;max-width:520px;}
 .hero-p strong{color:var(--text);font-weight:400;}
 .hero-mission{border-left:2px solid var(--y);padding-left:18px;margin-bottom:32px;}
-.hero-mission p{font-size:13px;font-weight:300;color:var(--silver);line-height:1.8;font-style:italic;}
+.hero-mission p{font-size:13px;font-weight:400;color:var(--silver);line-height:1.8;font-style:italic;}
 
 /* ── SEARCH ───────────────────────────────────────────────── */
 .search-wrap{position:relative;margin-bottom:0;}
-.search-input{width:100%;background:var(--black2);border:1px solid var(--border);border-bottom:2px solid var(--y);color:var(--text);font-family:var(--font-b);font-size:14px;font-weight:300;padding:14px 44px 14px 16px;outline:none;transition:border-color .2s;}
+.search-input{border-radius:var(--r) var(--r) 0 0;font-size:15px !important;width:100%;background:var(--black2);border:1px solid var(--border);border-bottom:2px solid var(--y);color:var(--text);font-family:var(--font-b);font-size:14px;font-weight:400;padding:14px 44px 14px 16px;outline:none;transition:border-color .2s;}
 .search-input::placeholder{color:var(--muted);}
 .search-input:focus{border-color:var(--border-y);border-bottom-color:var(--y);}
 .search-icon{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:16px;pointer-events:none;}
 
 /* ── STATS ────────────────────────────────────────────────── */
-.hero-stats{display:flex;flex-direction:column;gap:2px;position:sticky;top:76px;}
+.hero-stats{display:flex;flex-direction:column;gap:2px;position:sticky;top:80px;}
 .stat{background:var(--black2);border:1px solid var(--border);padding:18px 22px;display:flex;align-items:center;justify-content:space-between;}
 .stat:first-child{border-top:2px solid var(--y);}
 .stat-n{font-family:var(--font-d);font-size:38px;color:var(--y);line-height:1;}
 .stat-l{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);}
 .about-box{background:var(--black2);border:1px solid var(--border);border-left:2px solid var(--y);padding:20px 22px;margin-top:2px;}
-.about-box p{font-size:12px;font-weight:300;color:var(--silver);line-height:1.75;}
+.about-box p{font-size:12px;font-weight:400;color:var(--silver);line-height:1.75;}
 .about-box strong{color:var(--text);font-weight:400;display:block;margin-bottom:6px;font-size:13px;}
 
 /* ── FILTER + SEARCH BAR ──────────────────────────────────── */
-.filter-bar{position:sticky;top:56px;z-index:100;background:var(--black);border-bottom:2px solid var(--y);}
+.filter-bar{position:sticky;top:60px;z-index:100;background:var(--black);border-bottom:2px solid var(--y);}
 .filter-inner{max-width:1100px;margin:0 auto;padding:0 40px;display:flex;align-items:stretch;overflow-x:auto;scrollbar-width:none;}
 .filter-inner::-webkit-scrollbar{display:none;}
 .filter-lbl{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;padding:0 18px 0 0;white-space:nowrap;border-right:1px solid var(--border);margin-right:4px;flex-shrink:0;}
-.filter-btn{background:none;border:none;font-family:var(--font-b);font-size:10px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:16px 18px;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-2px;transition:color .2s,border-color .2s;flex-shrink:0;}
+.filter-btn{background:none;border:none;font-family:var(--font-b);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:16px 18px;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-2px;transition:color .2s,border-color .2s;flex-shrink:0;}
 .filter-btn:hover{color:var(--text);}
 .filter-btn.active{color:var(--y);border-bottom-color:var(--y);}
 
@@ -99,7 +107,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:56px;background:var(-
 .level-bar{background:var(--black3);border-bottom:1px solid var(--border);padding:10px 40px;}
 .level-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
 .level-lbl{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-right:4px;}
-.level-btn{background:none;border:1px solid var(--border);font-family:var(--font-b);font-size:9px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:5px 12px;cursor:pointer;display:flex;align-items:center;gap:6px;transition:border-color .2s,color .2s;}
+.level-btn{border-radius:999px;background:none;border:1px solid var(--border);font-family:var(--font-b);font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:5px 12px;cursor:pointer;display:flex;align-items:center;gap:6px;transition:border-color .2s,color .2s;}
 .level-btn:hover{border-color:rgba(255,255,255,.18);color:var(--text);}
 .level-btn.active{color:var(--text);border-color:rgba(255,255,255,.3);}
 .level-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
@@ -131,7 +139,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:56px;background:var(-
 .listing.verified .listing-icon{border-color:var(--border-y);}
 
 .listing-meta{flex:1;min-width:0;}
-.listing-name{font-family:var(--font-d);font-size:18px;letter-spacing:.03em;line-height:1;margin-bottom:3px;}
+.listing-name{font-family:var(--font-d);font-size:19px;letter-spacing:.02em;line-height:1;margin-bottom:3px;}
 .listing-sub{font-size:11px;color:var(--muted);letter-spacing:.05em;}
 
 .listing-right{display:flex;align-items:center;gap:8px;margin-left:auto;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end;}
@@ -145,9 +153,9 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:56px;background:var(-
 .pip-pro{background:var(--red);}
 
 /* Verified heart badge */
-.badge-v{display:flex;align-items:center;gap:5px;background:var(--y);color:var(--black);font-size:9px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;}
+.badge-v{border-radius:999px;font-weight:800 !important;display:flex;align-items:center;gap:5px;background:var(--y);color:var(--black);font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;}
 .badge-v .bheart{font-size:11px;}
-.badge-u{font-size:9px;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;color:var(--muted);border:1px solid var(--border);}
+.badge-u{border-radius:999px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;color:var(--muted);border:1px solid var(--border);}
 
 .chevron{width:14px;height:14px;flex-shrink:0;margin-left:4px;transition:transform .3s var(--ease);opacity:.4;}
 .listing.open .chevron{transform:rotate(180deg);opacity:1;}
@@ -158,7 +166,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:56px;background:var(-
 .listing.open .listing-body{display:block;}
 
 .listing-body-grid{display:grid;grid-template-columns:1fr 260px;gap:28px;align-items:start;}
-.listing-blurb{font-size:14px;font-weight:300;color:var(--silver);line-height:1.85;margin-bottom:18px;}
+.listing-blurb{font-size:14px;font-weight:400;color:var(--silver);line-height:1.85;margin-bottom:18px;}
 .listing-blurb strong{color:var(--text);font-weight:400;}
 
 /* Facility icons */
@@ -173,30 +181,30 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:56px;background:var(-
 .end-item{display:flex;align-items:flex-start;gap:10px;}
 .end-avatar{width:28px;height:28px;background:var(--black3);border:1px solid var(--border-y);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;}
 .end-body{}
-.end-name{font-size:11px;font-weight:500;color:var(--text);margin-bottom:1px;}
+.end-name{font-size:11px;font-weight:700;color:var(--text);margin-bottom:1px;}
 .end-role{font-size:10px;color:var(--muted);margin-bottom:3px;}
-.end-quote{font-size:12px;font-weight:300;color:var(--silver);font-style:italic;line-height:1.6;}
+.end-quote{font-size:12px;font-weight:400;color:var(--silver);font-style:italic;line-height:1.6;}
 
 /* CTA panel */
 .listing-actions{display:flex;flex-direction:column;gap:8px;}
-.btn-primary{background:var(--y);color:var(--black);font-family:var(--font-b);font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:11px 20px;border:none;display:block;width:100%;text-align:center;transition:background .2s;cursor:pointer;}
+.btn-primary{border-radius:var(--r);font-weight:800 !important;letter-spacing:.1em !important;background:var(--y);color:var(--black);font-family:var(--font-b);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:11px 20px;border:none;display:block;width:100%;text-align:center;transition:background .2s;cursor:pointer;}
 .btn-primary:hover{background:var(--y2);}
-.btn-ghost{background:transparent;color:var(--y);font-family:var(--font-b);font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:10px 20px;border:1px solid var(--border-y);display:block;width:100%;text-align:center;transition:border-color .2s;cursor:pointer;}
+.btn-ghost{border-radius:var(--r);font-weight:800 !important;letter-spacing:.1em !important;background:transparent;color:var(--y);font-family:var(--font-b);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:10px 20px;border:1px solid var(--border-y);display:block;width:100%;text-align:center;transition:border-color .2s;cursor:pointer;}
 .btn-ghost:hover{border-color:var(--y);}
 .listing-loc{font-size:11px;color:var(--muted);line-height:1.6;margin-top:6px;padding-top:12px;border-top:1px solid var(--border);}
-.listing-loc strong{display:block;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;font-weight:500;}
+.listing-loc strong{display:block;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;font-weight:700;}
 
 /* ── NEWSLETTER ───────────────────────────────────────────── */
 .newsletter{background:var(--y);padding:64px 40px;margin-top:48px;}
 .newsletter-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 440px;gap:60px;align-items:center;}
-.nl-h{font-family:var(--font-d);font-size:clamp(32px,4vw,52px);line-height:.95;color:var(--black);margin-bottom:10px;}
-.nl-p{font-size:13px;font-weight:300;color:rgba(0,0,0,.6);line-height:1.7;}
-.nl-form{display:flex;gap:0;}
-.nl-input{flex:1;background:var(--black);border:none;color:var(--text);font-family:var(--font-b);font-size:13px;font-weight:300;padding:14px 16px;outline:none;}
+.nl-h{font-family:var(--font-d);font-size:clamp(32px,4vw,52px);line-height:1;color:var(--black2);margin-bottom:10px;}
+.nl-p{font-size:13px;font-weight:400;color:rgba(23,20,15,.78);line-height:1.7;}
+.nl-form{display:flex;gap:8px;}
+.nl-input{flex:1;border-radius:var(--r);background:var(--black2);border:none;color:var(--text);font-family:var(--font-b);font-size:13px;font-weight:400;padding:14px 16px;outline:none;}
 .nl-input::placeholder{color:var(--muted);}
-.nl-btn{background:var(--black);color:var(--y);font-family:var(--font-b);font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:14px 22px;border:none;cursor:pointer;white-space:nowrap;transition:background .2s;}
-.nl-btn:hover{background:#1a1a1a;}
-.nl-note{font-size:11px;color:rgba(0,0,0,.45);margin-top:8px;}
+.nl-btn{border-radius:var(--r);background:var(--black2);color:var(--y);font-family:var(--font-b);font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:14px 22px;border:none;cursor:pointer;white-space:nowrap;transition:background .2s;}
+.nl-btn:hover{background:var(--black4);}
+.nl-note{font-size:12px;color:rgba(23,20,15,.65);margin-top:8px;}
 
 /* ── GET LISTED ───────────────────────────────────────────── */
 .get-listed{background:var(--black2);border-top:1px solid var(--border);padding:64px 40px;}
@@ -204,33 +212,33 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:56px;background:var(-
 .gl-eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--y);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
 .gl-eyebrow::before{content:'';width:16px;height:1.5px;background:var(--y);}
 .gl-h{font-family:var(--font-d);font-size:clamp(32px,4vw,52px);line-height:.95;color:var(--text);margin-bottom:14px;}
-.gl-p{font-size:14px;font-weight:300;color:var(--silver);line-height:1.8;}
+.gl-p{font-size:14px;font-weight:400;color:var(--silver);line-height:1.8;}
 .gl-criteria{margin-top:22px;display:flex;flex-direction:column;gap:0;border-top:1px solid var(--border);}
 .gl-item{display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-bottom:1px solid var(--border);}
 .gl-dot{width:5px;height:5px;background:var(--y);border-radius:50%;flex-shrink:0;margin-top:7px;}
-.gl-text{font-size:13px;font-weight:300;color:var(--silver);line-height:1.65;}
+.gl-text{font-size:13px;font-weight:400;color:var(--silver);line-height:1.65;}
 .gl-text strong{color:var(--text);font-weight:400;}
-.gl-form{background:var(--black3);border:1px solid var(--border);padding:28px;}
+.gl-form{background:var(--black3);border:1px solid var(--border);border-top:2px solid var(--y);border-radius:var(--r);padding:28px;}
 .gl-form-title{font-family:var(--font-d);font-size:22px;color:var(--y);margin-bottom:4px;}
-.gl-form-sub{font-size:12px;font-weight:300;color:var(--muted);margin-bottom:20px;line-height:1.6;}
+.gl-form-sub{font-size:12px;font-weight:400;color:var(--muted);margin-bottom:20px;line-height:1.6;}
 .gl-field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px;}
 .gl-label{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);}
-.gl-input{background:var(--black2);border:1px solid var(--border);color:var(--text);font-family:var(--font-b);font-size:13px;font-weight:300;padding:11px 14px;outline:none;width:100%;transition:border-color .2s;}
+.gl-input{border-radius:8px;background:var(--black2);border:1px solid var(--border);color:var(--text);font-family:var(--font-b);font-size:13px;font-weight:400;padding:11px 14px;outline:none;width:100%;transition:border-color .2s;}
 .gl-input:focus{border-color:var(--border-y);}
 .gl-input::placeholder{color:var(--muted);}
-.gl-submit{background:var(--y);color:var(--black);font-family:var(--font-b);font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:13px;border:none;width:100%;cursor:pointer;margin-top:4px;transition:background .2s;}
+.gl-submit{border-radius:var(--r);font-weight:800 !important;letter-spacing:.1em !important;background:var(--y);color:var(--black);font-family:var(--font-b);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:13px;border:none;width:100%;cursor:pointer;margin-top:4px;transition:background .2s;}
 .gl-submit:hover{background:var(--y2);}
 .gl-fine{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.5;}
 
 /* ── NOTICE ───────────────────────────────────────────────── */
 .notice{margin-top:28px;display:flex;gap:12px;padding:16px 18px;border:1px solid var(--border);border-left:2px solid var(--border-y);}
 .notice-icon{font-size:13px;flex-shrink:0;margin-top:1px;}
-.notice-text{font-size:12px;font-weight:300;color:var(--muted);line-height:1.7;}
+.notice-text{font-size:12px;font-weight:400;color:var(--muted);line-height:1.7;}
 .notice-text strong{color:var(--silver);font-weight:400;}
 
 /* ── MAP/LIST TOGGLE ──────────────────────────────────────── */
-.view-toggle{display:flex;border:1px solid var(--border);}
-.view-btn{background:none;border:none;font-family:var(--font-b);font-size:9px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:7px 14px;cursor:pointer;display:flex;align-items:center;gap:6px;transition:background .15s,color .15s;}
+.view-toggle{display:flex;border:1px solid var(--border);border-radius:999px;overflow:hidden;}
+.view-btn{background:none;border:none;font-family:var(--font-b);font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:7px 14px;cursor:pointer;display:flex;align-items:center;gap:6px;transition:background .15s,color .15s;}
 .view-btn:first-child{border-right:1px solid var(--border);}
 .view-btn.active{background:var(--y);color:var(--black);}
 .map-view{display:none;margin-bottom:18px;}
@@ -238,10 +246,10 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:56px;background:var(-
 #listing-map{width:100%;height:520px;background:var(--black3);}
 .leaflet-popup-content-wrapper{background:var(--black2);border:1px solid var(--border-y);border-radius:0;box-shadow:0 4px 20px rgba(0,0,0,.6);color:var(--text);}
 .leaflet-popup-tip{background:var(--black2);}
-.map-popup-name{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:.03em;margin-bottom:2px;}
+.map-popup-name{font-family:var(--font-d);font-size:16px;text-transform:uppercase;letter-spacing:.03em;margin-bottom:2px;}
 .map-popup-sub{font-size:11px;color:var(--muted);margin-bottom:6px;}
 .map-popup-badge{font-size:9px;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;display:inline-block;}
-.map-popup-badge.v{background:var(--y);color:#0A0A0A;}
+.map-popup-badge.v{background:var(--y);color:var(--black2);border-radius:999px;}
 .map-popup-badge.u{border:1px solid rgba(255,255,255,.12);color:var(--muted);}
 .leaflet-control-zoom a{background:var(--black2) !important;color:var(--text) !important;border-color:var(--border) !important;}
 .leaflet-control-zoom a:hover{background:var(--black3) !important;}
@@ -252,14 +260,19 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;height:56px;background:var(-
 .dir-empty p{font-size:12px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;}
 
 /* ── FOOTER ───────────────────────────────────────────────── */
-footer{background:var(--y);padding:36px 40px;}
+footer{background:var(--black2);border-top:2px solid var(--y);padding:40px 40px 32px;}
 .ft-inner{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
-.ft-brand .ft-word{font-family:var(--font-d);font-size:24px;letter-spacing:.04em;color:var(--black);display:flex;align-items:center;gap:8px;}
-.ft-brand .ft-tag{font-size:11px;color:rgba(0,0,0,.5);letter-spacing:.08em;margin-top:2px;}
+.ft-brand .ft-word{font-family:var(--font-d);font-size:22px;letter-spacing:.04em;color:var(--text);display:flex;align-items:center;gap:8px;}
+.ft-brand .ft-tag{font-size:12px;color:var(--muted);letter-spacing:.08em;margin-top:2px;}
 .ft-links{display:flex;gap:22px;flex-wrap:wrap;}
-.ft-links a{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(0,0,0,.55);font-weight:500;transition:color .2s;}
-.ft-links a:hover{color:var(--black);}
-.ft-copy{font-size:10px;color:rgba(0,0,0,.35);letter-spacing:.06em;width:100%;text-align:center;margin-top:8px;}
+.ft-links a{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#cfc6b4;font-weight:700;transition:color .2s;}
+.ft-links a:hover{color:var(--y);}
+.ft-copy{font-size:12px;color:var(--muted);letter-spacing:.06em;width:100%;text-align:center;margin-top:8px;}
+
+/* ── CAIRO brand type + focus ─────────────────────────────── */
+.nav-wordmark,.hero-h,.stat-n,.listing-num,.listing-name,.nl-h,.gl-h,.gl-form-title,.ft-word,.chat-head-name,.quiz-q,.quiz-result-h{text-transform:uppercase;font-weight:400;}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px;}
+::selection{background:var(--y);color:var(--black2);}
 
 /* ── RESPONSIVE ──────────────────────────────────────────── */
 @media(max-width:960px){
@@ -295,8 +308,9 @@ footer{background:var(--y);padding:36px 40px;}
 <!-- NAV -->
 <nav>
   <div class="nav-brand">
-    <span class="nav-heart">🤍</span>
-    <span class="nav-wordmark">CAIRO Recognised</span>
+    <svg aria-hidden="true" class="ident" xmlns="http://www.w3.org/2000/svg" viewBox="470 180 990 800"><path fill="#f69f00" d="M755 193h420a275 275 0 0 1 275 275v145a275 275 0 0 1-275 275H825l-160 75-53-115A275 275 0 0 1 483 613V468a275 275 0 0 1 272-275z"/><g stroke-linecap="round" stroke-width="38" stroke="#141414"><path d="M746 499v84M819 444v193M892 374v332M1039 374v332M1113 444v193M1186 499v84"/><path stroke="#fff8ec" d="M965 297v487"/></g></svg>
+    <img class="nav-logo" src="https://www.cairocoaching.com/img/logo.png" alt="CAIRO" width="92" height="24">
+    <span class="nav-wordmark">Says</span>
   </div>
   <div class="nav-links">
     <a href="#directory" class="nav-link">Directory</a>
@@ -315,11 +329,11 @@ footer{background:var(--y);padding:36px 40px;}
 
 <!-- HERO -->
 <section class="hero">
+  <img class="hero-bg" src="img/cairo-ball.webp" alt="" fetchpriority="high">
   <div class="hero-inner">
+    <h1 class="hero-h">Your trusted friend in <span>fitness.</span></h1>
     <div>
-      <p class="hero-eyebrow">Gyms &amp; Trainers Directory</p>
-      <h1 class="hero-h">Your trusted<br>friend in<br><span>fitness.</span></h1>
-      <p class="hero-p">The fitness industry is noisy and full of ego. <strong>CAIRO Recognised</strong> cuts through it. Every gym and trainer listed here has been personally tried and tested by the CAIRO team, so you get an honest benchmark for what's actually good, not just what's loudest.</p>
+      <p class="hero-p">The fitness industry is noisy and full of ego. <strong>CAIRO Says</strong> cuts through it. Every gym and trainer listed here has been personally tried and tested by the CAIRO team, so you get an honest benchmark for what's actually good, not just what's loudest.</p>
       <div class="hero-mission">
         <p>We're that friend: the one who's trained everywhere, knows everyone, and tells you the truth about where to go.</p>
       </div>
@@ -332,17 +346,6 @@ footer{background:var(--y);padding:36px 40px;}
     </div>
 
     <div>
-      <div class="hero-stats">
-        <div class="stat">
-          <div><div class="stat-n" id="stat-total">41</div><div class="stat-l">Listings</div></div>
-        </div>
-        <div class="stat">
-          <div><div class="stat-n">1</div><div class="stat-l">Verified</div></div>
-        </div>
-        <div class="stat">
-          <div><div class="stat-n">5</div><div class="stat-l">Categories</div></div>
-        </div>
-      </div>
       <div class="about-box" style="margin-top:2px;">
         <p><strong>What does Verified mean?</strong> The 🤍 mark means the CAIRO team, or a trusted expert in our network, has personally trained there, assessed the coaching, and stands behind it. Not paid for. Not sponsored. Just honest.</p>
       </div>
@@ -400,7 +403,7 @@ footer{background:var(--y);padding:36px 40px;}
             <span class="level-pip"><span class="pip pip-beg"></span><span class="pip pip-int"></span><span class="pip pip-pro"></span></span>
             <span class="badge-v"><span class="bheart">🤍</span> Verified</span>
           </div>
-          <svg class="chevron" viewBox="0 0 14 14" fill="none"><path d="M2 5L7 10L12 5" stroke="#F5D000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="chevron" viewBox="0 0 14 14" fill="none"><path d="M2 5L7 10L12 5" stroke="#f69f00" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </div>
         <div class="listing-body">
           <div class="listing-body-grid">
@@ -426,7 +429,7 @@ footer{background:var(--y);padding:36px 40px;}
                     <div class="end-body">
                       <div class="end-name">CAIRO Team</div>
                       <div class="end-role">Verified by direct experience</div>
-                      <div class="end-quote">"Personally tried, tested and trusted. This is what CAIRO Recognised is built on."</div>
+                      <div class="end-quote">"Personally tried, tested and trusted. This is what CAIRO Says is built on."</div>
                     </div>
                   </div>
                 </div>
@@ -628,7 +631,7 @@ footer{background:var(--y);padding:36px 40px;}
 <section class="newsletter" id="newsletter">
   <div class="newsletter-inner">
     <div>
-      <h2 class="nl-h">New drops.<br>First to know.</h2>
+      <h2 class="nl-h">New drops. First to know.</h2>
       <p class="nl-p">When a new location, expert or discipline gets verified, you'll hear about it before anyone else. No spam, just signal.</p>
     </div>
     <div>
@@ -643,11 +646,16 @@ footer{background:var(--y);padding:36px 40px;}
 
 <!-- GET LISTED -->
 <section class="get-listed" id="get-listed">
+  <div class="gl-head">
+    <img class="hero-bg" src="img/ready.webp" alt="">
+    <div class="gl-head-inner">
+      <h2 class="gl-h">Want the 🤍 mark?</h2>
+      <p class="gl-p">CAIRO Says verification isn't something you pay for. A member of the CAIRO team, or a trusted expert in the network, needs to have trained with you personally. If you think you're ready, tell us about yourself.</p>
+    </div>
+  </div>
   <div class="gl-inner">
     <div>
-      <p class="gl-eyebrow">Apply for verification</p>
-      <h2 class="gl-h">Want the<br>🤍 mark?</h2>
-      <p class="gl-p">CAIRO Recognised verification isn't something you pay for. A member of the CAIRO team, or a trusted expert in the network, needs to have trained with you personally. If you think you're ready, tell us about yourself.</p>
+
       <div class="gl-criteria">
         <div class="gl-item"><div class="gl-dot"></div><div class="gl-text"><strong>Mixed gender.</strong> Services must be suitable for adults of any gender.</div></div>
         <div class="gl-item"><div class="gl-dot"></div><div class="gl-text"><strong>1:1 or facility-based.</strong> We verify 1:1 services and gym facilities we've physically visited.</div></div>
@@ -695,7 +703,7 @@ footer{background:var(--y);padding:36px 40px;}
 <footer>
   <div class="ft-inner">
     <div class="ft-brand">
-      <div class="ft-word">🤍 CAIRO Recognised</div>
+      <div class="ft-word"><svg aria-hidden="true" class="ident" xmlns="http://www.w3.org/2000/svg" viewBox="470 180 990 800"><path fill="#f69f00" d="M755 193h420a275 275 0 0 1 275 275v145a275 275 0 0 1-275 275H825l-160 75-53-115A275 275 0 0 1 483 613V468a275 275 0 0 1 272-275z"/><g stroke-linecap="round" stroke-width="38" stroke="#141414"><path d="M746 499v84M819 444v193M892 374v332M1039 374v332M1113 444v193M1186 499v84"/><path stroke="#fff8ec" d="M965 297v487"/></g></svg><img src="https://www.cairocoaching.com/img/logo.png" alt="CAIRO" width="92" height="24" style="height:24px;width:auto"><span class="says">Says</span></div>
       <div class="ft-tag">Gyms &amp; Trainers Directory</div>
     </div>
     <div class="ft-links">
@@ -846,8 +854,8 @@ function buildMap(){
     maxZoom:18
   }).addTo(mapInstance);
 
-  const verifiedIcon = L.divIcon({className:'',html:'<div style="width:14px;height:14px;background:#F5D000;border:2px solid #0A0A0A;border-radius:50%;box-shadow:0 0 0 3px rgba(245,208,0,.4);"></div>',iconSize:[14,14],iconAnchor:[7,7]});
-  const unverifiedIcon = L.divIcon({className:'',html:'<div style="width:9px;height:9px;background:#333;border:1px solid #555;border-radius:50%;"></div>',iconSize:[9,9],iconAnchor:[4,4]});
+  const verifiedIcon = L.divIcon({className:'',html:'<div style="width:14px;height:14px;background:#f69f00;border:2px solid #120f0b;border-radius:50%;box-shadow:0 0 0 3px rgba(246,159,0,.4);"></div>',iconSize:[14,14],iconAnchor:[7,7]});
+  const unverifiedIcon = L.divIcon({className:'',html:'<div style="width:9px;height:9px;background:#3a342c;border:1px solid #574f42;border-radius:50%;"></div>',iconSize:[9,9],iconAnchor:[4,4]});
 
   listingsData.forEach(l => {
     const icon = l.verified ? verifiedIcon : unverifiedIcon;
@@ -888,17 +896,20 @@ window.addEventListener('load', function(){
 
   let step = 0;
   const responses = [
-    { from:'cairo', text:"Hey 👋 Can't find somewhere? Tell me what you're looking for and I'll let the team know.", delay:0 },
+    { from:'cairo', text:"Looking for somewhere to train? Ask me for a gym by name, or something like \u201cverified Muay Thai near AL1\u201d, \u201cboxing near me\u201d or \u201cPT in Hertford\u201d.", delay:0 },
   ];
 
   function addMsg(text, from, delay){
-    setTimeout(()=>{
+    const put = fn => delay ? setTimeout(fn, delay) : fn();
+    put(()=>{
       const d = document.createElement('div');
       d.className = 'cm cm-'+from;
-      d.innerHTML = '<div class="cm-bubble">'+text+'</div>';
+      const b = document.createElement('div'); b.className = 'cm-bubble';
+      if(typeof text === 'string') b.textContent = text; else b.appendChild(text);
+      d.appendChild(b);
       messages.appendChild(d);
       messages.scrollTop = messages.scrollHeight;
-    }, delay||0);
+    });
   }
 
   function showTyping(cb, delay){
@@ -925,20 +936,201 @@ window.addEventListener('load', function(){
   });
   close.addEventListener('click', () => { panel.classList.remove('open'); btn.setAttribute('aria-expanded','false'); });
 
-  function handleSend(){
+  // ── Chat brain: answers from the directory itself ──
+  const norm = t => (t||'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
+  const STOP = new Set('a an the and or of in at on near nearby close closest nearest to from for me my i im id like want need any is are there do does you have know about what whats where wheres which who find finding looking look gym gyms place places club clubs good best tell please some around area can could show list with by get give one ones that thats somewhere someone within miles mile mi km of it its'.split(' '));
+  const DISC = [
+    {key:'muay-thai', label:'Muay Thai gyms', one:'Muay Thai gym', words:['muay','thai','kickboxing','kick','mma','martial']},
+    {key:'boxing', label:'boxing gyms', one:'boxing gym', words:['boxing','box','boxer']},
+    {key:'personal-trainer', label:'personal trainers', one:'personal trainer', words:['pt','pts','personal','trainer','trainers','coach','coaches','coaching']},
+    {key:'commercial-gym', label:'commercial gyms', one:'commercial gym', words:['commercial','chain','membership']},
+    {key:'private-gym', label:'private gyms', one:'private gym', words:['private','studio']},
+  ];
+  const LEVEL = [{key:'beginner',words:['beginner','beginners','novice','starting']},{key:'pro',words:['pro','competitive','fighter','compete','advanced']}];
+  const VWORDS = ['verified','recognised','recognized','recommended','trusted','approved','vetted','endorsed'];
+  // Approximate town centres for Hertfordshire, Bedfordshire and the edges
+  const TOWNS = {'st albans':[51.752,-0.336],'watford':[51.656,-0.396],'hemel hempstead':[51.753,-0.448],'hemel':[51.753,-0.448],'stevenage':[51.902,-0.202],'hitchin':[51.949,-0.283],'hatfield':[51.763,-0.228],'welwyn garden city':[51.801,-0.204],'welwyn':[51.831,-0.214],'wgc':[51.801,-0.204],'hertford':[51.796,-0.078],'ware':[51.811,-0.028],'hoddesdon':[51.761,-0.011],'broxbourne':[51.746,-0.019],'cheshunt':[51.700,-0.033],'waltham cross':[51.686,-0.033],'harpenden':[51.815,-0.356],'berkhamsted':[51.760,-0.565],'tring':[51.795,-0.659],'kings langley':[51.713,-0.457],'abbots langley':[51.701,-0.416],'borehamwood':[51.657,-0.272],'bushey':[51.643,-0.360],'radlett':[51.685,-0.318],'rickmansworth':[51.639,-0.473],'chorleywood':[51.650,-0.518],'potters bar':[51.693,-0.180],'london colney':[51.726,-0.299],'north mymms':[51.733,-0.217],'letchworth':[51.979,-0.229],'baldock':[51.989,-0.188],'royston':[52.048,-0.024],'bishops stortford':[51.872,0.159],'sawbridgeworth':[51.814,0.150],'buntingford':[51.945,-0.018],'luton':[51.879,-0.417],'dunstable':[51.886,-0.521],'leighton buzzard':[51.917,-0.660],'bedford':[52.136,-0.466],'ampthill':[52.027,-0.495],'flitwick':[52.003,-0.496],'biggleswade':[52.087,-0.264],'sandy':[52.131,-0.297],'barnet':[51.653,-0.200],'enfield':[51.652,-0.081]};
+  // Postcode districts to towns, used when the live postcode lookup can't be reached
+  const DISTRICTS = {AL1:'st albans',AL2:'london colney',AL3:'st albans',AL4:'st albans',AL5:'harpenden',AL6:'welwyn',AL7:'welwyn garden city',AL8:'welwyn garden city',AL9:'hatfield',AL10:'hatfield',HP1:'hemel hempstead',HP2:'hemel hempstead',HP3:'hemel hempstead',HP4:'berkhamsted',HP23:'tring',SG1:'stevenage',SG2:'stevenage',SG3:'welwyn',SG4:'hitchin',SG5:'hitchin',SG6:'letchworth',SG7:'baldock',SG8:'royston',SG9:'buntingford',SG10:'ware',SG11:'ware',SG12:'ware',SG13:'hertford',SG14:'hertford',SG15:'flitwick',SG16:'biggleswade',SG17:'biggleswade',SG18:'biggleswade',SG19:'sandy',WD3:'rickmansworth',WD4:'kings langley',WD5:'abbots langley',WD6:'borehamwood',WD7:'radlett',WD17:'watford',WD18:'watford',WD19:'watford',WD23:'bushey',WD24:'watford',WD25:'watford',EN6:'potters bar',EN7:'cheshunt',EN8:'cheshunt',EN9:'waltham cross',EN10:'broxbourne',EN11:'hoddesdon',EN1:'enfield',EN2:'enfield',EN3:'enfield',EN4:'barnet',EN5:'barnet',LU1:'luton',LU2:'luton',LU3:'luton',LU4:'luton',LU5:'dunstable',LU6:'dunstable',LU7:'leighton buzzard',MK40:'bedford',MK41:'bedford',MK42:'bedford',MK45:'ampthill',CM21:'sawbridgeworth',CM22:'bishops stortford',CM23:'bishops stortford'};
+  const TOWN_KEYS = Object.keys(TOWNS).sort((a,b) => b.length - a.length);
+  const PC_FULL = /\b([a-z]{1,2}\d[a-z\d]?)\s*(\d[a-z]{2})\b/i;
+  const PC_OUT = /\b((?:al|hp|sg|wd|en|lu|mk|cm|ha|n|nw)\d{1,2}[a-z]?)\b/i;
+  const title = t => t.replace(/\b\w/g, c => c.toUpperCase());
+  const miles = (a,b,c,d) => { const r=x=>x*Math.PI/180, R=3958.8; const h=Math.sin(r(c-a)/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(r(d-b)/2)**2; return 2*R*Math.asin(Math.sqrt(h)); };
+  const COORDS = {'CAIRO Coaching':[[51.7606,-0.0100]]}; // second CAIRO site: Hoddesdon
+  try { (typeof listingsData !== 'undefined' ? listingsData : []).forEach(d => { (COORDS[d.n] = COORDS[d.n] || []).push([d.lat, d.lng]); }); } catch(e){}
+
+  const entries = () => { return [...document.querySelectorAll('.listing')].map(el => {
+    const q = c => (el.querySelector(c)?.textContent || '').trim();
+    const name = q('.listing-name');
+    const pts = COORDS[name] || [];
+    const c = pts[0];
+    return { pts, el, name, sub:q('.listing-sub'), cat:q('.tag-cat'), blurb:q('.listing-blurb'),
+      verified:el.classList.contains('verified'), cats:el.dataset.category||'', levels:el.dataset.level||'', lat:c?c[0]:null, lng:c?c[1]:null };
+  }); };
+  const where = e => e.sub ? e.sub.replace(/\s*·\s*/g, ', ') : '';
+  const describe = e => e.name + ' (' + [e.cat.replace(/\s*·\s*/g, ', '), where(e)].filter(Boolean).join(', ') + ')';
+  const verifiedNote = e => e.verified
+    ? (e.blurb ? e.blurb.split(/(?<=\.)\s/)[0] + ' ' : '') + 'It has the CAIRO mark, so the team has trained there and stands behind it.'
+    : "It's listed but not verified yet, so the CAIRO team hasn't personally assessed it.";
+
+  function showInDirectory(term, e){
+    panel.classList.remove('open'); btn.setAttribute('aria-expanded','false');
+    const si = document.getElementById('search-input');
+    si.value = term; si.dispatchEvent(new Event('input', {bubbles:true}));
+    const target = e ? e.el : document.getElementById('directory');
+    (target || document.getElementById('directory')).scrollIntoView({behavior:'smooth', block:'start'});
+    if(e && e.verified && !e.el.classList.contains('open')) e.el.querySelector('.listing-header')?.click();
+  }
+  const showAct = e => ({label:'Show ' + (e.name.length > 22 ? e.name.split(' ').slice(0,2).join(' ') : e.name), run:() => showInDirectory(e.name.toLowerCase(), e)});
+  const getListedAct = {label:'Go to Get Listed', run:() => { panel.classList.remove('open'); document.getElementById('get-listed').scrollIntoView({behavior:'smooth'}); }};
+  function reply(text, actions){
+    const wrap = document.createElement('div');
+    text.split('\n').forEach((line,i) => { if(i) wrap.appendChild(document.createElement('br')); wrap.appendChild(document.createTextNode(line)); });
+    if(actions && actions.length){
+      const row = document.createElement('div'); row.className = 'cm-actions';
+      actions.forEach(a => { const b = document.createElement('button'); b.type = 'button'; b.className = 'cm-act'; b.textContent = a.label; b.addEventListener('click', a.run); row.appendChild(b); });
+      wrap.appendChild(row);
+    }
+    addMsg(wrap, 'cairo');
+  }
+
+  async function locate(raw, q){
+    const full = raw.match(PC_FULL), out = raw.match(PC_OUT);
+    if(full || out){
+      const code = full ? (full[1] + ' ' + full[2]).toUpperCase() : out[1].toUpperCase();
+      const district = (full ? full[1] : out[1]).toUpperCase();
+      const fallback = () => DISTRICTS[district] ? {label:code, lat:TOWNS[DISTRICTS[district]][0], lng:TOWNS[DISTRICTS[district]][1]} : null;
+      try {
+        const url = full ? 'https://api.postcodes.io/postcodes/' + encodeURIComponent(code) : 'https://api.postcodes.io/outcodes/' + encodeURIComponent(code);
+        const r = await fetch(url); const j = await r.json();
+        if(j && j.result && j.result.latitude) return {label:code, lat:j.result.latitude, lng:j.result.longitude};
+        if(r.status !== 404 && fallback()) return fallback();
+        return {error:"I couldn't find the postcode " + code + '. Check it and try again, or give me a town instead.'};
+      } catch(err){ if(fallback()) return fallback(); return {error:"I couldn't look up " + code + " just now. Try a town name instead, like St Albans or Hertford."}; }
+    }
+    if(/\bnear me\b|\bnearby\b|\bclosest to me\b|\bmy location\b|\baround me\b/.test(q)){
+      if(!navigator.geolocation) return {error:"Your browser won't share your location. Give me a postcode or town instead."};
+      return new Promise(res => navigator.geolocation.getCurrentPosition(
+        p => res({label:'you', lat:p.coords.latitude, lng:p.coords.longitude}),
+        () => res({error:"I couldn't get your location. Give me a postcode or town instead."}), {timeout:8000, maximumAge:600000}));
+    }
+    const t = TOWN_KEYS.find(k => (' ' + q + ' ').includes(' ' + k + ' '));
+    if(t) return {label:title(t === 'wgc' ? 'welwyn garden city' : t), lat:TOWNS[t][0], lng:TOWNS[t][1], town:t};
+    return null;
+  }
+
+  async function answer(raw){
+    const q = norm(raw);
+    if(!q) return;
+    const words = q.split(' ');
+    const all = entries();
+    const disc = DISC.find(d => d.words.some(w => words.includes(w)));
+    const level = LEVEL.find(l => l.words.some(w => words.includes(w)));
+    const wantV = VWORDS.some(w => words.includes(w));
+    const loc = await locate(raw, q);
+    if(loc && loc.error) return reply(loc.error);
+    const locWords = loc && loc.town ? loc.town.split(' ') : [];
+    const DW = new Set(DISC.flatMap(d => d.words).concat(LEVEL.flatMap(l => l.words), VWORDS));
+    const toks = words.filter(w => !STOP.has(w) && w.length > 1);
+    const nameToks = toks.filter(t => !DW.has(t) && !locWords.includes(t) && !(TOWNS[t]) && !/\d/.test(t));
+
+    if(/^(hi|hey|hello|yo|hiya|alright|morning|afternoon|evening)\b/.test(q) && toks.length <= 1)
+      return reply("Hi. Ask me things like “Muay Thai near AL1”, “verified gyms near me”, “boxing in Hertford” or just a gym's name.");
+    if(/\b(help|how does|what can you)\b/.test(q))
+      return reply("I search the CAIRO Says directory. Give me a gym or coach name, a postcode or town, “near me”, a discipline (boxing, Muay Thai, PT, private or commercial gyms), a level (beginner or competitive), or ask for verified places only.");
+    if(/\bwhat (does|is) (verified|recognised|the mark)|\bwhat.*mean/.test(q))
+      return reply("Verified means someone from the CAIRO team, or a trusted expert in our network, has trained there in person, assessed the coaching and stands behind it. Nobody pays for it.");
+
+    // 1. a specific gym or coach by name
+    if(nameToks.length){
+      const nameScore = e => {
+        const n = norm(e.name), nq = nameToks.join(' ');
+        if(n === nq || (nq.length > 3 && n.includes(nq))) return 10;
+        return nameToks.filter(t => t.length > 2 && n.split(' ').some(w => w.startsWith(t) || (t.length > 4 && t.startsWith(w) && w.length > 3))).length * 3;
+      };
+      const byName = all.map(e => [nameScore(e), e]).filter(x => x[0] >= 3).sort((a,b) => b[0]-a[0] || (b[1].verified - a[1].verified));
+      if(byName.length){
+        const seen = new Set();
+        const same = byName.filter(x => x[0] === byName[0][0]).map(x => x[1]).filter(e => !seen.has(e.name) && seen.add(e.name));
+        if(same.length === 1){
+          const e = same[0];
+          const d = loc && e.pts.length ? ' It’s about ' + Math.max(1, Math.round(Math.min(...e.pts.map(p => miles(loc.lat,loc.lng,p[0],p[1]))))) + ' miles from ' + loc.label + '.' : '';
+          return reply(describe(e) + '. ' + verifiedNote(e) + d, [{label:'Show it in the directory', run:() => showInDirectory(e.name.toLowerCase(), e)}]);
+        }
+        if(same.length > 3) return reply(same.length + ' matches: ' + same.map(e => e.name + ' (' + where(e) + ')').join('; ') + '.', [{label:'Show all ' + same.length, run:() => showInDirectory(nameToks.join(' '), null)}]);
+        return reply(same.length + ' matches: ' + same.map(describe).join('; ') + '.', same.map(showAct));
+      }
+    }
+
+    // 2. filter by discipline, level and verified
+    let hits = all;
+    if(disc) hits = hits.filter(e => e.cats.includes(disc.key));
+    if(level) hits = hits.filter(e => e.levels.includes(level.key));
+    const what = n => [wantV ? 'verified' : '', level ? (level.key === 'pro' ? 'competitive' : 'beginner-friendly') : '', disc ? (n === 1 ? disc.one : disc.label) : (n === 1 ? 'place' : 'places')].filter(Boolean).join(' ');
+
+    // 3. near a place: nearest first, with distances
+    if(loc){
+      const ranked = hits.filter(e => e.pts.length).map(e => ({e, d:Math.min(...e.pts.map(p => miles(loc.lat,loc.lng,p[0],p[1])))})).sort((a,b) => a.d - b.d);
+      const seen = new Set(); const uniq = ranked.filter(x => !seen.has(x.e.name) && seen.add(x.e.name));
+      const near = uniq.filter(x => x.d <= 10);
+      const fmt = x => x.e.name + (x.e.verified ? ' (verified)' : '') + ', ' + (x.d < 1 ? 'under a mile' : Math.round(x.d) + ' mi');
+      const from = loc.label === 'you' ? 'you' : loc.label;
+      if(wantV){
+        const v = uniq.filter(x => x.e.verified);
+        if(!v.length) return reply('There are no verified ' + what(2).replace('verified ','') + ' on the list yet.' + (near.length ? ' Listed but not yet assessed near ' + from + ': ' + near.slice(0,4).map(fmt).join('; ') + '.' : ''), [getListedAct]);
+        const close = v.filter(x => x.d <= 10);
+        if(close.length) return reply('Verified near ' + from + ': ' + close.slice(0,5).map(fmt).join('; ') + '.', close.slice(0,2).map(x => showAct(x.e)));
+        return reply('Nothing verified within 10 miles of ' + from + ' yet. The nearest verified option is ' + fmt(v[0]) + '.' + (near.length ? ' Listed but not yet assessed nearer to you: ' + near.slice(0,3).map(fmt).join('; ') + '.' : ''), [showAct(v[0].e)]);
+      }
+      if(!near.length){
+        if(!uniq.length) return reply('There are no ' + what(2) + ' on the list yet.', [getListedAct]);
+        return reply('Nothing within 10 miles of ' + from + ' yet. The closest ' + what(1) + ' is ' + fmt(uniq[0]) + '.', [showAct(uniq[0].e)]);
+      }
+      const v = near.filter(x => x.e.verified).length;
+      return reply(near.length + ' ' + what(near.length) + ' within 10 miles of ' + from + (v ? ', ' + v + ' verified' : ', none verified yet') + '. Nearest first: ' + near.slice(0,5).map(fmt).join('; ') + (near.length > 5 ? ', and ' + (near.length - 5) + ' more.' : '.'),
+        near.slice(0,2).map(x => showAct(x.e)));
+    }
+
+    // 4. a town the gazetteer doesn't know, matched against listing locations
+    const townToks = toks.filter(t => !DW.has(t) && all.some(e => norm(e.sub).split(' ').includes(t)));
+    if(townToks.length){
+      const th = hits.filter(e => townToks.every(t => norm(e.sub).split(' ').includes(t)));
+      if(th.length) { hits = th; }
+    }
+    if(wantV) hits = hits.filter(e => e.verified);
+    if(disc || level || wantV || townToks.length){
+      if(!hits.length) return reply('There are no ' + what(2) + ' on the list yet.' + (wantV ? ' Only places the team has trained at in person get verified, so the list grows slowly.' : ''), [getListedAct]);
+      if(hits.length === 1){ const e = hits[0]; return reply('One match: ' + describe(e) + '. ' + verifiedNote(e), [{label:'Show it in the directory', run:() => showInDirectory(e.name.toLowerCase(), e)}]); }
+      hits.sort((a,b) => b.verified - a.verified);
+      const v = hits.filter(e => e.verified).length;
+      const text = hits.length + ' ' + what(hits.length) + ' on the list' + (wantV ? '' : v ? ', ' + v + ' verified' : ', none verified yet') + ': ' +
+        hits.slice(0,5).map(e => e.name + (e.verified && !wantV ? ' (verified)' : '') + ', ' + where(e)).join('; ') + (hits.length > 5 ? ', and ' + (hits.length - 5) + ' more.' : '.') +
+        (disc || wantV ? '' : '') + '\nGive me a postcode or town and I’ll sort them by distance.';
+      const acts = disc ? [{label:'Show all ' + disc.label, run:() => { document.querySelector('.filter-btn[data-filter="'+disc.key+'"]')?.click(); showInDirectory('', null); }}] : [];
+      return reply(text, acts);
+    }
+    return reply("I can't find “" + raw.trim() + "” in the directory. Try a gym's name, a postcode or town, “near me”, or a discipline like boxing or Muay Thai. If it's somewhere you rate, the Get Listed form sends it to the team.", [getListedAct]);
+  }
+
+  let busy = false;
+  async function handleSend(){
     const val = input.value.trim();
-    if(!val) return;
+    if(!val || busy) return;
     addMsg(val, 'user');
     input.value = '';
-    step++;
-
-    const replies = [
-      "Got it, noted. We'll look into it and add it to the list if it checks out 🤍",
-      "Thanks for flagging that. The CAIRO team reviews every request personally. We'll be in touch if we visit.",
-      "Appreciate it. Honest recommendations only — we'll check it out.",
-    ];
-    const r = replies[(step-1) % replies.length];
-    showTyping(() => addMsg(r, 'cairo'), 1200);
+    busy = true;
+    const t = document.createElement('div');
+    t.className = 'cm cm-cairo cm-typing';
+    t.innerHTML = '<div class="cm-bubble"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>';
+    messages.appendChild(t); messages.scrollTop = messages.scrollHeight;
+    const started = Date.now();
+    try { await answer(val); } catch(err){ reply("Something went wrong there. Try asking another way."); }
+    finally {
+      const late = messages.lastElementChild; // the reply, appended after the typing dots
+      t.remove(); busy = false;
+      if(late) late.style.animation = '';
+    }
   }
 
   send.addEventListener('click', handleSend);
@@ -998,24 +1190,24 @@ window.addEventListener('load', function(){
 
 <!-- ── CHAT WIDGET ───────────────────────────────────────────── -->
 <style>
-.chat-btn{position:fixed;bottom:28px;right:28px;z-index:300;background:var(--y);border:none;width:54px;height:54px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 4px 24px rgba(0,0,0,.5);transition:transform .2s;}
+.chat-btn{position:fixed;bottom:28px;right:28px;z-index:300;background:var(--y);border:none;border-radius:16px;width:54px;height:54px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 4px 24px rgba(0,0,0,.5);transition:transform .2s;}
 .chat-btn:hover{transform:scale(1.06);}
 .chat-badge{position:absolute;top:-4px;right:-4px;width:16px;height:16px;background:#E05252;border-radius:50%;font-size:10px;color:#fff;display:none;align-items:center;justify-content:center;font-weight:600;}
-.chat-panel{position:fixed;bottom:90px;right:28px;z-index:300;width:340px;max-height:480px;background:var(--black2);border:1px solid var(--border);display:flex;flex-direction:column;transform:translateY(12px) scale(.97);opacity:0;pointer-events:none;transition:transform .25s var(--ease),opacity .2s;box-shadow:0 8px 40px rgba(0,0,0,.6);}
+.chat-panel{border-radius:var(--r);overflow:hidden;position:fixed;bottom:90px;right:28px;z-index:300;width:340px;max-height:480px;background:var(--black2);border:1px solid var(--border);display:flex;flex-direction:column;transform:translateY(12px) scale(.97);opacity:0;pointer-events:none;transition:transform .25s var(--ease),opacity .2s;box-shadow:0 8px 40px rgba(0,0,0,.6);}
 .chat-panel.open{transform:none;opacity:1;pointer-events:all;}
 .chat-head{background:var(--y);padding:14px 16px;display:flex;align-items:center;justify-content:space-between;}
 .chat-head-left{display:flex;align-items:center;gap:10px;}
-.chat-avatar{width:30px;height:30px;background:var(--black);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;}
+.chat-avatar{width:30px;height:30px;background:var(--black2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;}
 .chat-head-text{}
-.chat-head-name{font-family:var(--font-d);font-size:15px;color:var(--black);line-height:1;}
-.chat-head-status{font-size:10px;color:rgba(0,0,0,.5);letter-spacing:.06em;}
-.chat-close-btn{background:none;border:none;font-size:16px;color:rgba(0,0,0,.5);cursor:pointer;padding:2px 4px;}
+.chat-head-name{font-family:var(--font-d);font-size:16px;color:var(--black2);line-height:1;}
+.chat-head-status{font-size:11px;color:rgba(23,20,15,.7);letter-spacing:.06em;}
+.chat-close-btn{background:none;border:none;font-size:16px;color:rgba(23,20,15,.7);cursor:pointer;padding:2px 4px;}
 .chat-messages{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;scrollbar-width:none;}
 .chat-messages::-webkit-scrollbar{display:none;}
 .cm{display:flex;}
 .cm-cairo{justify-content:flex-start;}
 .cm-user{justify-content:flex-end;}
-.cm-bubble{max-width:80%;font-size:12px;font-weight:300;line-height:1.65;padding:9px 12px;}
+.cm-bubble{border-radius:10px;max-width:80%;font-size:12px;font-weight:400;line-height:1.65;padding:9px 12px;}
 .cm-cairo .cm-bubble{background:var(--black3);border:1px solid var(--border);color:var(--silver);}
 .cm-user .cm-bubble{background:var(--y);color:var(--black);}
 .cm-typing .cm-bubble{display:flex;align-items:center;gap:4px;padding:12px;}
@@ -1024,14 +1216,14 @@ window.addEventListener('load', function(){
 .cm-typing .dot:nth-child(3){animation-delay:.3s;}
 @keyframes dotbounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-4px)}}
 .chat-composer{display:flex;border-top:1px solid var(--border);}
-.chat-input{flex:1;background:var(--black3);border:none;color:var(--text);font-family:var(--font-b);font-size:12px;font-weight:300;padding:12px 14px;outline:none;resize:none;}
+.chat-input{flex:1;background:var(--black3);border:none;color:var(--text);font-family:var(--font-b);font-size:12px;font-weight:400;padding:12px 14px;outline:none;resize:none;}
 .chat-input::placeholder{color:var(--muted);}
 .chat-send-btn{background:var(--y);border:none;padding:0 16px;cursor:pointer;font-size:14px;color:var(--black);transition:background .2s;}
 .chat-send-btn:hover{background:var(--y2);}
 
 /* Quiz overlay */
 .quiz-overlay{position:fixed;inset:0;z-index:400;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;padding:20px;}
-.quiz-box{background:var(--black2);border:1px solid var(--border);border-top:2px solid var(--y);width:100%;max-width:480px;padding:36px 32px;position:relative;}
+.quiz-box{border-radius:var(--r);background:var(--black2);border:1px solid var(--border);border-top:2px solid var(--y);width:100%;max-width:480px;padding:36px 32px;position:relative;}
 .quiz-prog{height:2px;background:var(--border);margin-bottom:28px;}
 .quiz-bar-fill{height:100%;background:var(--y);width:0;transition:width .4s var(--ease);}
 .quiz-step{display:none;}
@@ -1039,7 +1231,7 @@ window.addEventListener('load', function(){
 .quiz-eyebrow{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--y);margin-bottom:10px;}
 .quiz-q{font-family:var(--font-d);font-size:28px;color:var(--text);margin-bottom:22px;line-height:1.1;}
 .quiz-opts{display:flex;flex-direction:column;gap:8px;}
-.quiz-opt{background:var(--black3);border:1px solid var(--border);color:var(--silver);font-family:var(--font-b);font-size:13px;font-weight:300;padding:13px 16px;text-align:left;cursor:pointer;transition:border-color .15s,color .15s;}
+.quiz-opt{border-radius:10px;background:var(--black3);border:1px solid var(--border);color:var(--silver);font-family:var(--font-b);font-size:13px;font-weight:400;padding:13px 16px;text-align:left;cursor:pointer;transition:border-color .15s,color .15s;}
 .quiz-opt:hover{border-color:var(--border-y);color:var(--text);}
 .quiz-opt.sel{border-color:var(--y);color:var(--y);}
 .quiz-actions{display:flex;gap:10px;margin-top:20px;}
@@ -1048,27 +1240,131 @@ window.addEventListener('load', function(){
 .quiz-close{position:absolute;top:16px;right:16px;background:none;border:none;font-size:18px;color:var(--muted);cursor:pointer;}
 .quiz-result{text-align:center;}
 .quiz-result-h{font-family:var(--font-d);font-size:32px;color:var(--y);margin:12px 0 8px;}
-.quiz-result-p{font-size:13px;font-weight:300;color:var(--silver);line-height:1.7;margin-bottom:20px;}
-.quiz-result-btn{background:var(--y);color:var(--black);font-family:var(--font-b);font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:13px 28px;border:none;cursor:pointer;display:inline-block;}
+.quiz-result-p{font-size:13px;font-weight:400;color:var(--silver);line-height:1.7;margin-bottom:20px;}
+.quiz-result-btn{border-radius:var(--r);font-weight:800 !important;letter-spacing:.1em !important;background:var(--y);color:var(--black);font-family:var(--font-b);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:13px 28px;border:none;cursor:pointer;display:inline-block;}
 
 @media(max-width:600px){
   .chat-panel{right:12px;left:12px;width:auto;bottom:82px;}
   .chat-btn{bottom:18px;right:18px;}
 }
+
+/* ── CAIRO brand layer: matches cairocoaching.com ─────────── */
+body{font:400 17px/1.6 Manrope,system-ui,sans-serif;}
+/* image headers */
+.hero,.gl-head{position:relative;overflow:hidden;background:#120f0b;border-bottom:0;}
+.hero{padding:150px 40px 88px;}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;}
+.hero::after,.gl-head::after{content:"";position:absolute;inset:0;background:#120f0b;opacity:.66;}
+.hero-inner,.gl-head-inner{position:relative;z-index:1;}
+.hero-h{font-size:clamp(46px,8vw,88px);line-height:1;letter-spacing:0;color:#fff;}
+.hero-p{font-size:18px;color:#f1ebdf;line-height:1.6;}
+.hero-p strong{color:#fff;font-weight:700;}
+.hero-mission{border-left:0;padding-left:0;}
+.hero-mission p{font-style:normal;font-size:17px;color:#f1ebdf;}
+.search-input{background:rgba(18,15,11,.78);border:0;border-bottom:2px solid var(--y);font-size:16px !important;padding:16px 44px 16px 18px;}
+.hero-stats{gap:0;position:static;}
+.nl-p{font-size:16px;line-height:1.6;}.nl-note{font-size:14px;}.notice-text{font-weight:400;}
+.hero .hero-bg{object-position:70% 30%;}
+.hero::after{opacity:.74;background:linear-gradient(90deg,#120f0b 0%,rgba(18,15,11,.85) 45%,rgba(18,15,11,.55) 100%);}
+.stat{background:none;border:0;border-top:1px solid rgba(241,235,223,.18);padding:18px 0;}
+.stat:first-child{border-top:2px solid var(--y);}
+.stat-n{font-size:52px;}
+.about-box{background:none;border:0;border-top:1px solid rgba(241,235,223,.18);padding:18px 0 0;}
+.about-box p{font-size:15px;color:#f1ebdf;line-height:1.6;}
+.about-box strong{font-size:16px;font-weight:700;color:#fff;}
+.gl-head{padding:120px 40px 64px;margin:-64px -40px 56px;}
+.gl-head-inner{max-width:1100px;margin:0 auto;}
+.gl-head .gl-h{color:#fff;margin-bottom:16px;}
+.gl-head .gl-p{color:#f1ebdf;font-size:18px;max-width:620px;}
+.gl-h,.nl-h{font-size:clamp(38px,7vw,60px);line-height:1;}
+.gl-p,.listing-blurb,.gl-text{font-size:16px;line-height:1.65;}
+.gl-text strong,.listing-blurb strong{font-weight:700;}
+/* labels: plain Manrope, sentence case, no tracked caps */
+.stat-l,.filter-lbl,.level-lbl,.end-label,.gl-label,.dir-count,.listing-loc strong,.tag-cat,.fac,.badge-u,.level-pip,.nav-sub,.gl-form-sub,.gl-fine,.listing-sub,.notice-text,.end-role,.map-popup-sub{text-transform:none;letter-spacing:0;font-size:14px;font-weight:600;}
+.stat-l{color:#f1ebdf;font-size:15px;}
+.filter-lbl,.level-lbl{color:var(--silver);}
+.gl-label{color:var(--silver);}
+.listing-sub{font-weight:400;}
+.tag-cat,.fac,.badge-u,.level-pip{font-size:13px;}
+.end-name{font-size:14px;}.end-quote{font-size:15px;}
+.dir-count{font-size:15px;color:var(--silver);}
+/* controls: caps only on buttons and tabs, as on the main site's strip and buttons */
+.nav-link,.filter-btn,.level-btn,.view-btn,.badge-v,.ft-links a,.quiz-skip{font-size:12px;letter-spacing:.08em;font-weight:700;}
+.filter-btn{padding:18px 16px;}
+.level-btn{padding:8px 14px;}
+.view-btn{padding:9px 16px;}
+.btn-primary,.btn-ghost,.gl-submit,.nl-btn,.quiz-result-btn,.nav-cta{font-size:13px !important;min-height:48px;display:flex;align-items:center;justify-content:center;}
+.btn-primary,.btn-ghost{width:100%;}
+.quiz-result-btn{display:inline-flex;}
+.gl-input,.nl-input,.chat-input{font-size:16px;}
+.quiz-opt{font-size:15px;}
+.quiz-q{font-size:32px;line-height:1.05;}
+.cm-bubble{font-size:14px;}
+.chat-head-status{font-size:12px;}
+.ft-copy{font-size:13px;}
+.ft-brand .ft-tag{font-size:14px;}
+@media(max-width:960px){
+  .hero{padding:110px 20px 56px;}
+  .gl-head{padding:96px 20px 48px;margin:-48px -20px 40px;}
+}
+
+/* round 3 */
+button,input,select,textarea{font-family:inherit;}
+.hero::after,.gl-head::after{opacity:1;background:linear-gradient(90deg,#000 0%,rgba(0,0,0,.88) 35%,rgba(0,0,0,.45) 70%,rgba(0,0,0,.15) 100%);}
+.hero-inner{align-items:end;}
+.about-box{border-top:2px solid var(--y);}
+.gl-head .hero-bg{object-position:50% 45%;}
+.newsletter-inner{grid-template-columns:1fr;gap:28px;}
+.nl-h{white-space:nowrap;font-size:clamp(30px,6vw,64px);}
+.nl-p{max-width:620px;}
+.nl-form{max-width:640px;}
+.gl-head .gl-h{white-space:nowrap;font-size:clamp(34px,7vw,72px);}
+@media(max-width:960px){.about-box{display:block;}}
+@media(max-width:420px){.nl-h,.gl-head .gl-h{white-space:normal;}}
+
+/* SAYS follows the CAIRO logo: logo grey, cap height = logo letter height */
+.nav-brand{gap:0;align-items:flex-end;}
+.nav-logo{height:24px;}
+.nav-wordmark,.ft-brand .ft-word{color:#d9d9d9;font-family:var(--font-d);font-weight:400;letter-spacing:.02em;}
+.nav-wordmark{font-size:calc(24px / .87);line-height:.87;margin-left:.3em;}
+.ft-brand .ft-word{font-size:calc(24px / .87);line-height:.87;gap:.3em;align-items:flex-end;}
+
+/* round 5: photo flipped so the subject sits right of the gradient; one-line headline */
+.hero .hero-bg{object-position:85% 12%;}
+.hero::after{background:linear-gradient(90deg,#000 0%,rgba(0,0,0,.85) 35%,rgba(0,0,0,.35) 65%,rgba(0,0,0,.05) 100%);}
+.hero-h{grid-column:1/-1;white-space:nowrap;font-size:clamp(30px,6.2vw,80px);margin-bottom:0;}
+.hero-inner{row-gap:28px;}
+@media(max-width:520px){.hero-h{white-space:normal;}}
+
+/* CAIRO Says ident */
+.nav-brand .ident{height:30px;width:auto;margin-right:12px;align-self:center;}
+.chat-btn{width:60px;height:60px;}
+.chat-btn .bars{width:30px;height:auto;}
+
+/* brand lockup alignment: ident, CAIRO logo and SAYS share one centre line and one cap height */
+.nav-brand,.ft-brand .ft-word{display:flex;align-items:center;gap:0;}
+.nav-brand .ident{height:30px;margin:0 12px 0 0;align-self:center;}
+.nav-logo,.ft-brand .ft-word img{height:24px !important;width:auto;display:block;}
+.nav-wordmark,.ft-brand .ft-word .says{display:block;font-size:calc(23.5px / .87);line-height:24px;height:24px;margin-left:.3em;}
+.ft-brand .ft-word .ident{height:30px;width:auto;margin-right:12px;}
+
+.cm-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+.cm-act{background:var(--y);color:var(--black2);border:0;border-radius:999px;font:700 12px/1 var(--font-b);padding:9px 12px;cursor:pointer;}
+.cm-act:hover{background:var(--y2);}
 </style>
 
 <button class="chat-btn" id="chat-btn" aria-label="Chat: ask about a place" aria-expanded="false">
-  🤍
+  <svg aria-hidden="true" class="bars" viewBox="720 280 490 520"><g stroke-linecap="round" stroke-width="38" stroke="#141414"><path d="M746 499v84M819 444v193M892 374v332M1039 374v332M1113 444v193M1186 499v84"/><path stroke="#fff8ec" d="M965 297v487"/></g></svg>
   <span class="chat-badge" id="chat-badge">1</span>
 </button>
 
-<div class="chat-panel" id="chat-panel" role="dialog" aria-label="CAIRO Recognised feedback chat">
+<div class="chat-panel" id="chat-panel" role="dialog" aria-label="CAIRO Says feedback chat">
   <div class="chat-head">
     <div class="chat-head-left">
-      <div class="chat-avatar">🤍</div>
+      <div class="chat-avatar"><svg aria-hidden="true" viewBox="720 280 490 520" width="16" height="17"><g stroke-linecap="round" stroke-width="44" stroke="#f69f00"><path d="M746 499v84M819 444v193M892 374v332M1039 374v332M1113 444v193M1186 499v84"/><path stroke="#fff8ec" d="M965 297v487"/></g></svg></div>
       <div class="chat-head-text">
-        <div class="chat-head-name">CAIRO Recognised</div>
-        <div class="chat-head-status">Can't find somewhere? Let us know ↓</div>
+        <div class="chat-head-name">CAIRO Says</div>
+        <div class="chat-head-status">Ask about a gym, town or discipline</div>
       </div>
     </div>
     <button class="chat-close-btn" id="chat-close" aria-label="Close">✕</button>
@@ -1087,7 +1383,6 @@ window.addEventListener('load', function(){
     <div class="quiz-prog"><div class="quiz-bar-fill"></div></div>
 
     <div class="quiz-step active" data-key="goal">
-      <p class="quiz-eyebrow">Find your fit</p>
       <h2 class="quiz-q">What are you training for?</h2>
       <div class="quiz-opts">
         <button class="quiz-opt" data-val="fitness">General fitness &amp; health</button>
@@ -1099,7 +1394,6 @@ window.addEventListener('load', function(){
     </div>
 
     <div class="quiz-step" data-key="level">
-      <p class="quiz-eyebrow">Find your fit</p>
       <h2 class="quiz-q">Where are you right now?</h2>
       <div class="quiz-opts">
         <button class="quiz-opt" data-val="beginner">Complete beginner</button>
@@ -1110,7 +1404,6 @@ window.addEventListener('load', function(){
     </div>
 
     <div class="quiz-step" data-key="location">
-      <p class="quiz-eyebrow">Find your fit</p>
       <h2 class="quiz-q">Where are you based?</h2>
       <div class="quiz-opts">
         <button class="quiz-opt" data-val="north">North (Stevenage, Hitchin, Letchworth)</button>
