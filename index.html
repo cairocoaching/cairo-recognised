@@ -703,7 +703,7 @@ footer{background:var(--black2);border-top:2px solid var(--y);padding:40px 40px 
 <footer>
   <div class="ft-inner">
     <div class="ft-brand">
-      <div class="ft-word"><img src="https://www.cairocoaching.com/img/logo.png" alt="CAIRO" width="92" height="24" style="height:24px;width:auto"> Says</div>
+      <div class="ft-word"><svg aria-hidden="true" class="ident" xmlns="http://www.w3.org/2000/svg" viewBox="470 180 990 800"><path fill="#f69f00" d="M755 193h420a275 275 0 0 1 275 275v145a275 275 0 0 1-275 275H825l-160 75-53-115A275 275 0 0 1 483 613V468a275 275 0 0 1 272-275z"/><g stroke-linecap="round" stroke-width="38" stroke="#141414"><path d="M746 499v84M819 444v193M892 374v332M1039 374v332M1113 444v193M1186 499v84"/><path stroke="#fff8ec" d="M965 297v487"/></g></svg><img src="https://www.cairocoaching.com/img/logo.png" alt="CAIRO" width="92" height="24" style="height:24px;width:auto"><span class="says">Says</span></div>
       <div class="ft-tag">Gyms &amp; Trainers Directory</div>
     </div>
     <div class="ft-links">
@@ -941,7 +941,7 @@ window.addEventListener('load', function(){
     step++;
 
     const replies = [
-      "Got it, noted. We'll look into it and add it to the list if it checks out 🤍",
+      "Got it, noted. We'll look into it and add it to the list if it checks out.",
       "Thanks for flagging that. The CAIRO team reviews every request personally. We'll be in touch if we visit.",
       "Appreciate it. Honest recommendations only — we'll check it out.",
     ];
@@ -1156,6 +1156,13 @@ button,input,select,textarea{font-family:inherit;}
 .nav-brand .ident{height:30px;width:auto;margin-right:12px;align-self:center;}
 .chat-btn{width:60px;height:60px;}
 .chat-btn .bars{width:30px;height:auto;}
+
+/* brand lockup alignment: ident, CAIRO logo and SAYS share one centre line and one cap height */
+.nav-brand,.ft-brand .ft-word{display:flex;align-items:center;gap:0;}
+.nav-brand .ident{height:30px;margin:0 12px 0 0;align-self:center;}
+.nav-logo,.ft-brand .ft-word img{height:24px !important;width:auto;display:block;}
+.nav-wordmark,.ft-brand .ft-word .says{display:block;font-size:calc(23.5px / .87);line-height:24px;height:24px;margin-left:.3em;}
+.ft-brand .ft-word .ident{height:30px;width:auto;margin-right:12px;}
 </style>
 
 <button class="chat-btn" id="chat-btn" aria-label="Chat: ask about a place" aria-expanded="false">
@@ -1166,7 +1173,7 @@ button,input,select,textarea{font-family:inherit;}
 <div class="chat-panel" id="chat-panel" role="dialog" aria-label="CAIRO Says feedback chat">
   <div class="chat-head">
     <div class="chat-head-left">
-      <div class="chat-avatar">🤍</div>
+      <div class="chat-avatar"><svg aria-hidden="true" viewBox="720 280 490 520" width="16" height="17"><g stroke-linecap="round" stroke-width="44" stroke="#f69f00"><path d="M746 499v84M819 444v193M892 374v332M1039 374v332M1113 444v193M1186 499v84"/><path stroke="#fff8ec" d="M965 297v487"/></g></svg></div>
       <div class="chat-head-text">
         <div class="chat-head-name">CAIRO Says</div>
         <div class="chat-head-status">Can't find somewhere? Let us know ↓</div>
